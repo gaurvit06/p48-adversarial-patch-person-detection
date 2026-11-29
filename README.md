@@ -1,6 +1,7 @@
 # P48 — Adversarial Patch Attack and Defence on Person Detectors
 
 **Author:** Gaurvit Joshi (roll 1024170145), solo submission.
+**Repository:** <https://github.com/gaurvit06/p48-adversarial-patch-person-detection> (`git clone` it, then follow *Reproduce* below).
 
 UCS532 Open Challenge, problem **P48**: *a printed patch can hide a person from a detector. Optimise a patch attack
 against one detector, measure transfer to a second, and evaluate one defence.* Expected outcome: mAP clean / attacked /

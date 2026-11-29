@@ -9,7 +9,7 @@ const M = JSON.parse(fs.readFileSync(path.join(ROOT, "results/final/metrics.json
 const RUN = JSON.parse(fs.readFileSync(path.join(ROOT, "results/final/run.json"), "utf8"));
 const OUT = process.argv[2] || path.join(ROOT, "P48_slides.pptx");
 const TEAM = process.env.TEAM || "Team name, roll numbers";
-const REPO = process.env.REPO || "https://github.com/REPLACE-WITH-YOUR-REPO";
+const REPO = process.env.REPO || "https://github.com/gaurvit06/p48-adversarial-patch-person-detection";
 
 const DET = { n: "YOLOv8n", s: "YOLOv8s", f: "Faster R-CNN" };
 const D = { n: "YOLOv8n", s: "YOLOv8s", f: "Faster R-CNN" };

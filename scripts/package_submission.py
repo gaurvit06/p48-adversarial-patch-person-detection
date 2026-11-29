@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission"
 SKIP_DIRS = {"__pycache__", ".venv", ".venv-cuda", ".git"}
-REPO_FILES = ["README.md", "run_all.sh", "requirements.txt", "pyproject.toml", ".gitignore"]
+REPO_FILES = ["README.md", "run_all.sh", "requirements.txt", "pyproject.toml", ".gitignore", ".gitattributes"]
 REPO_DIRS = ["src", "scripts", "docs", "results"]
 
 
@@ -32,14 +32,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roll1", default="ROLL1")
     parser.add_argument("--roll2", default="", help="Second roll number for a pair; omit for a solo submission")
-    parser.add_argument("--repo", default="https://github.com/REPLACE-WITH-YOUR-REPO")
+    parser.add_argument("--repo", default="https://github.com/gaurvit06/p48-adversarial-patch-person-detection")
     parser.add_argument("--pptx", default=str(ROOT / "output/slides/P48_slides.pptx"))
     args = parser.parse_args()
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
     repo = OUT / "repo"
-    repo.mkdir(parents=True)
+    if OUT.exists():  # keep repo/.git so the pushed history survives repackaging
+        for item in OUT.iterdir():
+            if item.name != "repo":
+                shutil.rmtree(item) if item.is_dir() else item.unlink()
+        for item in repo.iterdir() if repo.exists() else []:
+            if item.name != ".git":
+                shutil.rmtree(item) if item.is_dir() else item.unlink()
+    repo.mkdir(parents=True, exist_ok=True)
     for name in REPO_FILES:
         shutil.copyfile(ROOT / name, repo / name)
     for name in REPO_DIRS:
