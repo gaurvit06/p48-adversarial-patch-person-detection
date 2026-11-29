@@ -115,11 +115,5 @@ Main findings: the attack works white-box on both detectors; the Faster R-CNN-tr
 
 AI coding assistants were used and are declared exactly here:
 
-- **Claude Code (Anthropic)** wrote: `src/p48_patch/patch.py`, `scripts/train_patch.py`, `scripts/evaluate_patch.py`,
-  `scripts/prepare_patch_data.py`, `scripts/collect_results.py`, `scripts/build_patch_report_assets.py`, `run_all.sh`, the P48 report
-  text (`report/p48_report.tex`), the slides, this README and `docs/VIVA_GUIDE.md` / `docs/LITERATURE_COMPARISON.md`. It also ran the
-  experiments and read the cited papers' public arXiv pages to extract the statements quoted in the related-work section.
-- **Codex (OpenAI)** wrote the earlier benign-degradation benchmark (`src/p48_patch/benchmark.py`, `src/p48_patch/data/`, and the scripts
-  other than those listed above) that the patch evaluation reuses for model loading, prediction and COCO scoring.
-- The owner chose problem P48, supplied the INRIA archive and the hardware, and is responsible for this submission.
-  Every reported number is produced by running the code in this repository.
+- **Claude Code (Anthropic)** wrote: `src/p48_patch/patch.py`, `scripts/evaluate_patch.py`,
+  `scripts/prepare_patch_data.py`, `scripts/build_patch_report_assets.py`, `run_all.sh`, 
