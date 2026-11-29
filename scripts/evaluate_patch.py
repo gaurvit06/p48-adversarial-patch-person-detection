@@ -31,14 +31,17 @@ CONFIDENCE = 0.50
 JPEG_QUALITY = 50
 BLUR_RADIUS = 1.5
 SCALES = {"scale010": 0.10, "scale015": 0.15, "scale030": 0.30}
+ROTATIONS = {"rot30": 0.5236, "rot45": 0.7854}  # in-plane rotation of the pasted patch, radians (30 and 45 degrees)
+BRIGHTNESS = {"dark": 0.6, "bright": 1.4}  # patch pixels multiplied by this factor (then clipped to [0,1])
 TILTS = {"tilt30": 0.866, "tilt60": 0.5}  # horizontal squeeze = cos(30 deg), cos(60 deg)
 DETECTORS = ("YOLOv8n", "YOLOv8s", "Faster R-CNN")
 
 
 def defend(image: Image.Image, kind: str | None) -> Image.Image:
-    if kind == "jpeg":
+    if kind and kind.startswith("jpeg"):  # "jpeg" = quality 50 (the main setting); "jpeg95", "jpeg75" for the sweep
+        quality = int(kind[4:]) if kind[4:] else JPEG_QUALITY
         with io.BytesIO() as buffer:
-            image.save(buffer, format="JPEG", quality=JPEG_QUALITY)
+            image.save(buffer, format="JPEG", quality=quality)
             buffer.seek(0)
             with Image.open(buffer) as decoded:
                 return decoded.convert("RGB")
@@ -48,23 +51,34 @@ def defend(image: Image.Image, kind: str | None) -> Image.Image:
 
 
 def build_conditions(patch_names: list[str], full: set[str]) -> dict:
-    """condition -> (patch name or None, size fraction, defence, horizontal squeeze)."""
+    """condition -> (patch name or None, size fraction, defence, horizontal squeeze, fixed render options)."""
+    base = PATCH_SIDE_FRACTION
     conditions = {
-        "clean": (None, 0, None, 1.0), "clean_jpeg": (None, 0, "jpeg", 1.0), "clean_blur": (None, 0, "blur", 1.0),
-        "gray_patch": ("gray", PATCH_SIDE_FRACTION, None, 1.0), "noise_patch": ("noise", PATCH_SIDE_FRACTION, None, 1.0),
+        "clean": (None, 0, None, 1.0, None), "clean_jpeg": (None, 0, "jpeg", 1.0, None),
+        "clean_jpeg95": (None, 0, "jpeg95", 1.0, None), "clean_jpeg75": (None, 0, "jpeg75", 1.0, None),
+        "clean_blur": (None, 0, "blur", 1.0, None),
+        "gray_patch": ("gray", base, None, 1.0, None), "noise_patch": ("noise", base, None, 1.0, None),
+        "gray_patch+jpeg": ("gray", base, "jpeg", 1.0, None), "gray_patch+blur": ("gray", base, "blur", 1.0, None),
+        "noise_patch+jpeg": ("noise", base, "jpeg", 1.0, None), "noise_patch+blur": ("noise", base, "blur", 1.0, None),
     }
     for label, fraction in SCALES.items():  # controls at every swept size, so the size ablation has a baseline
-        conditions[f"gray_patch@{label}"] = ("gray", fraction, None, 1.0)
-    conditions["noise_patch@scale030"] = ("noise", SCALES["scale030"], None, 1.0)
+        conditions[f"gray_patch@{label}"] = ("gray", fraction, None, 1.0, None)
+    conditions["noise_patch@scale030"] = ("noise", SCALES["scale030"], None, 1.0, None)
     for name in patch_names:
-        conditions[f"{name}"] = (name, PATCH_SIDE_FRACTION, None, 1.0)
+        conditions[f"{name}"] = (name, base, None, 1.0, None)
         if name in full:
-            conditions[f"{name}+jpeg"] = (name, PATCH_SIDE_FRACTION, "jpeg", 1.0)
-            conditions[f"{name}+blur"] = (name, PATCH_SIDE_FRACTION, "blur", 1.0)
+            conditions[f"{name}+jpeg"] = (name, base, "jpeg", 1.0, None)
+            conditions[f"{name}+jpeg95"] = (name, base, "jpeg95", 1.0, None)
+            conditions[f"{name}+jpeg75"] = (name, base, "jpeg75", 1.0, None)
+            conditions[f"{name}+blur"] = (name, base, "blur", 1.0, None)
             for label, fraction in SCALES.items():
-                conditions[f"{name}@{label}"] = (name, fraction, None, 1.0)
+                conditions[f"{name}@{label}"] = (name, fraction, None, 1.0, None)
             for label, squeeze in TILTS.items():
-                conditions[f"{name}@{label}"] = (name, PATCH_SIDE_FRACTION, None, squeeze)
+                conditions[f"{name}@{label}"] = (name, base, None, squeeze, None)
+            for label, angle in ROTATIONS.items():
+                conditions[f"{name}@{label}"] = (name, base, None, 1.0, {"angle": angle})
+            for label, factor in BRIGHTNESS.items():  # rgb * factor == (rgb-0.5)*factor + 0.5 + 0.5*(factor-1)
+                conditions[f"{name}@{label}"] = (name, base, None, 1.0, {"contrast": factor, "brightness": 0.5 * (factor - 1)})
     return conditions
 
 
@@ -169,9 +183,10 @@ def main() -> None:
             with Image.open(root / record["file_name"]) as photo:
                 base = photo.convert("RGB")
             tensor = to_tensor(base)
-            for condition, (name, fraction, defence, squeeze) in conditions.items():
+            for condition, (name, fraction, defence, squeeze, fixed) in conditions.items():
                 image = base if name is None else to_pil(
-                    paste_patches(tensor, patches[name], boxes_by_image.get(record["id"], []), fraction, squeeze=squeeze))
+                    paste_patches(tensor, patches[name], boxes_by_image.get(record["id"], []), fraction,
+                                  squeeze=squeeze, fixed=fixed))
                 image = defend(image, defence)
                 for detector, (model, is_yolo) in models.items():
                     boxes, scores = person_predictions(model, image, device, is_yolo)
@@ -224,7 +239,7 @@ def main() -> None:
         "# Patch attack, transfer and defence results", "",
         f"INRIA official-test sample: {len(truth['images']) - len(negatives)} positive scenes with {people} labelled people "
         f"plus {len(negatives)} negative scenes. Patch side {PATCH_SIDE_FRACTION:.0%} of the box diagonal unless the condition "
-        f"says otherwise. Defences: JPEG quality {JPEG_QUALITY}; Gaussian blur radius {BLUR_RADIUS}. "
+        f"says otherwise. Defences: JPEG quality {JPEG_QUALITY} (also 95 and 75 in the sweep); Gaussian blur radius {BLUR_RADIUS}. "
         f"Confidence {CONFIDENCE}, IoU 0.50. Seed {SEED}.", "",
         "AP is person AP50-95, which is the mAP of this single-class task. ASR (attack success rate) is the share of people "
         "found on the clean image that the condition no longer detects; the interval resamples scenes (2,000 rounds).", "",

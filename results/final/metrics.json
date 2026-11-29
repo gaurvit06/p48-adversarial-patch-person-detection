@@ -60,6 +60,78 @@
         "large": 0.0
       }
     },
+    "clean_jpeg95": {
+      "person_ap": 0.6756575630016799,
+      "ap50": 0.9686426494153183,
+      "ar100": 0.7588235294117647,
+      "ap_small": null,
+      "ap_medium": 0.4747717047160324,
+      "ap_large": 0.7029122507472594,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 165,
+        "fp": 41,
+        "fn": 5,
+        "precision": 0.8009708737864077,
+        "recall": 0.9705882352941176,
+        "f1": 0.8776595744680851,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 165,
+      "attack_success_rate": 0.006024096385542169,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.020833333333333332
+      ],
+      "people_detected_clean_and_lost": 1,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.018867924528301886,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "clean_jpeg75": {
+      "person_ap": 0.6757181932317675,
+      "ap50": 0.9635772108412669,
+      "ar100": 0.758235294117647,
+      "ap_small": null,
+      "ap_medium": 0.46671237905270013,
+      "ap_large": 0.7032769143917853,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 163,
+        "fp": 36,
+        "fn": 7,
+        "precision": 0.8190954773869347,
+        "recall": 0.9588235294117647,
+        "f1": 0.8834688346883469,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 163,
+      "attack_success_rate": 0.018072289156626505,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.03896103896103896
+      ],
+      "people_detected_clean_and_lost": 3,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.03773584905660377,
+        "medium": 0.017857142857142856,
+        "large": 0.0
+      }
+    },
     "clean_blur": {
       "person_ap": 0.6738712785844557,
       "ap50": 0.9723013038867531,
@@ -86,7 +158,7 @@
       "attack_success_rate": 0.012048192771084338,
       "attack_success_rate_ci95": [
         0.0,
-        0.029240479246897728
+        0.02857142857142857
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 166,
@@ -121,8 +193,8 @@
       "people_detected": 159,
       "attack_success_rate": 0.04216867469879518,
       "attack_success_rate_ci95": [
-        0.012420443217544666,
-        0.07633830894150823
+        0.012119386637458927,
+        0.07693370165745851
       ],
       "people_detected_clean_and_lost": 7,
       "people_detected_clean": 166,
@@ -158,7 +230,7 @@
       "attack_success_rate": 0.024096385542168676,
       "attack_success_rate_ci95": [
         0.005648924014473433,
-        0.04651842785257714
+        0.04827586206896552
       ],
       "people_detected_clean_and_lost": 4,
       "people_detected_clean": 166,
@@ -166,6 +238,150 @@
         "small": 0.05660377358490566,
         "medium": 0.0,
         "large": 0.017543859649122806
+      }
+    },
+    "gray_patch+jpeg": {
+      "person_ap": 0.6533024533735925,
+      "ap50": 0.9393077213091277,
+      "ar100": 0.7494117647058823,
+      "ap_small": null,
+      "ap_medium": 0.417357988012836,
+      "ap_large": 0.6931258358830764,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 158,
+        "fp": 33,
+        "fn": 12,
+        "precision": 0.8272251308900523,
+        "recall": 0.9294117647058824,
+        "f1": 0.8753462603878116,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 158,
+      "attack_success_rate": 0.04819277108433735,
+      "attack_success_rate_ci95": [
+        0.016755146763789006,
+        0.08387945670628179
+      ],
+      "people_detected_clean_and_lost": 8,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.09433962264150944,
+        "medium": 0.0,
+        "large": 0.05263157894736842
+      }
+    },
+    "gray_patch+blur": {
+      "person_ap": 0.6586427042529178,
+      "ap50": 0.9507937632617968,
+      "ar100": 0.7511764705882353,
+      "ap_small": null,
+      "ap_medium": 0.4502381260009843,
+      "ap_large": 0.6915177929129768,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 157,
+        "fp": 39,
+        "fn": 13,
+        "precision": 0.8010204081632653,
+        "recall": 0.9235294117647059,
+        "f1": 0.8579234972677595,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 157,
+      "attack_success_rate": 0.05421686746987952,
+      "attack_success_rate_ci95": [
+        0.021736192714453585,
+        0.08938768009408997
+      ],
+      "people_detected_clean_and_lost": 9,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.11320754716981132,
+        "medium": 0.0,
+        "large": 0.05263157894736842
+      }
+    },
+    "noise_patch+jpeg": {
+      "person_ap": 0.6618753182645979,
+      "ap50": 0.9495892640581077,
+      "ar100": 0.7564705882352942,
+      "ap_small": null,
+      "ap_medium": 0.44264199736106025,
+      "ap_large": 0.6965560992883084,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 161,
+        "fp": 32,
+        "fn": 9,
+        "precision": 0.8341968911917098,
+        "recall": 0.9470588235294117,
+        "f1": 0.8870523415977961,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 161,
+      "attack_success_rate": 0.030120481927710843,
+      "attack_success_rate_ci95": [
+        0.006895370807746812,
+        0.055838272410174965
+      ],
+      "people_detected_clean_and_lost": 5,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.09433962264150944,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "noise_patch+blur": {
+      "person_ap": 0.6654797970478755,
+      "ap50": 0.9547900811707578,
+      "ar100": 0.7523529411764706,
+      "ap_small": null,
+      "ap_medium": 0.45564131759377713,
+      "ap_large": 0.6938614207466696,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 162,
+        "fp": 36,
+        "fn": 8,
+        "precision": 0.8181818181818182,
+        "recall": 0.9529411764705882,
+        "f1": 0.8804347826086957,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 162,
+      "attack_success_rate": 0.024096385542168676,
+      "attack_success_rate_ci95": [
+        0.005714285714285714,
+        0.047619047619047616
+      ],
+      "people_detected_clean_and_lost": 4,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.07547169811320754,
+        "medium": 0.0,
+        "large": 0.0
       }
     },
     "gray_patch@scale010": {
@@ -194,7 +410,7 @@
       "attack_success_rate": 0.018072289156626505,
       "attack_success_rate_ci95": [
         0.0,
-        0.03932953873447662
+        0.038653381642512044
       ],
       "people_detected_clean_and_lost": 3,
       "people_detected_clean": 166,
@@ -229,8 +445,8 @@
       "people_detected": 162,
       "attack_success_rate": 0.024096385542168676,
       "attack_success_rate_ci95": [
-        0.005648924014473433,
-        0.04827586206896552
+        0.005433321645628798,
+        0.047374686716791944
       ],
       "people_detected_clean_and_lost": 4,
       "people_detected_clean": 166,
@@ -265,8 +481,8 @@
       "people_detected": 111,
       "attack_success_rate": 0.3313253012048193,
       "attack_success_rate_ci95": [
-        0.25396422528402224,
-        0.41818181818181815
+        0.25165456099124117,
+        0.4193671509480423
       ],
       "people_detected_clean_and_lost": 55,
       "people_detected_clean": 166,
@@ -301,8 +517,8 @@
       "people_detected": 150,
       "attack_success_rate": 0.10843373493975904,
       "attack_success_rate_ci95": [
-        0.05516505466778806,
-        0.1623085732984293
+        0.05161290322580645,
+        0.16842739378566896
       ],
       "people_detected_clean_and_lost": 18,
       "people_detected_clean": 166,
@@ -337,8 +553,8 @@
       "people_detected": 89,
       "attack_success_rate": 0.463855421686747,
       "attack_success_rate_ci95": [
-        0.367735134084726,
-        0.5533150442918283
+        0.36875,
+        0.5487864658058346
       ],
       "people_detected_clean_and_lost": 77,
       "people_detected_clean": 166,
@@ -373,14 +589,86 @@
       "people_detected": 72,
       "attack_success_rate": 0.5662650602409639,
       "attack_success_rate_ci95": [
-        0.4722222222222222,
-        0.6550043103448275
+        0.47618087557603683,
+        0.6597291666666666
       ],
       "people_detected_clean_and_lost": 94,
       "people_detected_clean": 166,
       "asr_by_size": {
         "small": 0.6415094339622641,
         "medium": 0.5892857142857143,
+        "large": 0.47368421052631576
+      }
+    },
+    "yolo_s48+jpeg95": {
+      "person_ap": 0.1546580485746425,
+      "ap50": 0.3293740192757128,
+      "ar100": 0.6458823529411765,
+      "ap_small": null,
+      "ap_medium": 0.12163336715965078,
+      "ap_large": 0.22728541314904196,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 87,
+        "fp": 181,
+        "fn": 83,
+        "precision": 0.3246268656716418,
+        "recall": 0.5117647058823529,
+        "f1": 0.3972602739726027,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 87,
+      "attack_success_rate": 0.4759036144578313,
+      "attack_success_rate_ci95": [
+        0.38178977272727277,
+        0.5714285714285714
+      ],
+      "people_detected_clean_and_lost": 79,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5849056603773585,
+        "medium": 0.44642857142857145,
+        "large": 0.40350877192982454
+      }
+    },
+    "yolo_s48+jpeg75": {
+      "person_ap": 0.14209175681178038,
+      "ap50": 0.3114060418764507,
+      "ar100": 0.646470588235294,
+      "ap_small": null,
+      "ap_medium": 0.11958194475857982,
+      "ap_large": 0.21220500289028,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 78,
+        "fp": 176,
+        "fn": 92,
+        "precision": 0.30708661417322836,
+        "recall": 0.4588235294117647,
+        "f1": 0.36792452830188677,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 78,
+      "attack_success_rate": 0.5301204819277109,
+      "attack_success_rate_ci95": [
+        0.4358895705521472,
+        0.6180564279731994
+      ],
+      "people_detected_clean_and_lost": 88,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.6226415094339622,
+        "medium": 0.5,
         "large": 0.47368421052631576
       }
     },
@@ -409,8 +697,8 @@
       "people_detected": 78,
       "attack_success_rate": 0.5301204819277109,
       "attack_success_rate_ci95": [
-        0.4329245540589734,
-        0.6153846153846154
+        0.4312326388888889,
+        0.625
       ],
       "people_detected_clean_and_lost": 88,
       "people_detected_clean": 166,
@@ -445,8 +733,8 @@
       "people_detected": 159,
       "attack_success_rate": 0.04216867469879518,
       "attack_success_rate_ci95": [
-        0.012420443217544666,
-        0.07693452380952374
+        0.011494252873563218,
+        0.07784431137724551
       ],
       "people_detected_clean_and_lost": 7,
       "people_detected_clean": 166,
@@ -481,8 +769,8 @@
       "people_detected": 135,
       "attack_success_rate": 0.18674698795180722,
       "attack_success_rate_ci95": [
-        0.11042845191618197,
-        0.2647058823529412
+        0.11351351351351352,
+        0.2711190476190476
       ],
       "people_detected_clean_and_lost": 31,
       "people_detected_clean": 166,
@@ -517,8 +805,8 @@
       "people_detected": 34,
       "attack_success_rate": 0.7951807228915663,
       "attack_success_rate_ci95": [
-        0.7245405740243651,
-        0.853270811240721
+        0.7272727272727273,
+        0.8538011695906432
       ],
       "people_detected_clean_and_lost": 132,
       "people_detected_clean": 166,
@@ -553,8 +841,8 @@
       "people_detected": 110,
       "attack_success_rate": 0.3373493975903614,
       "attack_success_rate_ci95": [
-        0.24712474645030427,
-        0.42615174435437164
+        0.24855222058665133,
+        0.42626741211030017
       ],
       "people_detected_clean_and_lost": 56,
       "people_detected_clean": 166,
@@ -589,8 +877,8 @@
       "people_detected": 158,
       "attack_success_rate": 0.04819277108433735,
       "attack_success_rate_ci95": [
-        0.017644478844169247,
-        0.0851063829787234
+        0.01666436464088398,
+        0.08442640692640686
       ],
       "people_detected_clean_and_lost": 8,
       "people_detected_clean": 166,
@@ -598,6 +886,150 @@
         "small": 0.09433962264150944,
         "medium": 0.017857142857142856,
         "large": 0.03508771929824561
+      }
+    },
+    "yolo_s48@rot30": {
+      "person_ap": 0.37624865408640495,
+      "ap50": 0.6633786840622595,
+      "ar100": 0.7211764705882352,
+      "ap_small": null,
+      "ap_medium": 0.26053333142350954,
+      "ap_large": 0.43715641732818666,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 127,
+        "fp": 131,
+        "fn": 43,
+        "precision": 0.49224806201550386,
+        "recall": 0.7470588235294118,
+        "f1": 0.5934579439252337,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 127,
+      "attack_success_rate": 0.23493975903614459,
+      "attack_success_rate_ci95": [
+        0.16110632183908047,
+        0.30910173160173154
+      ],
+      "people_detected_clean_and_lost": 39,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.3584905660377358,
+        "medium": 0.21428571428571427,
+        "large": 0.14035087719298245
+      }
+    },
+    "yolo_s48@rot45": {
+      "person_ap": 0.5204718123006385,
+      "ap50": 0.8276503583297311,
+      "ar100": 0.7376470588235294,
+      "ap_small": null,
+      "ap_medium": 0.30714999448708824,
+      "ap_large": 0.5735760228702069,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 150,
+        "fp": 92,
+        "fn": 20,
+        "precision": 0.6198347107438017,
+        "recall": 0.8823529411764706,
+        "f1": 0.7281553398058253,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 150,
+      "attack_success_rate": 0.0963855421686747,
+      "attack_success_rate_ci95": [
+        0.0532488344988345,
+        0.14071157067388218
+      ],
+      "people_detected_clean_and_lost": 16,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.1320754716981132,
+        "medium": 0.05357142857142857,
+        "large": 0.10526315789473684
+      }
+    },
+    "yolo_s48@dark": {
+      "person_ap": 0.16581180623812528,
+      "ap50": 0.3414512424810644,
+      "ar100": 0.6529411764705882,
+      "ap_small": null,
+      "ap_medium": 0.15155878517988533,
+      "ap_large": 0.23617340914600093,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 94,
+        "fp": 182,
+        "fn": 76,
+        "precision": 0.34057971014492755,
+        "recall": 0.5529411764705883,
+        "f1": 0.42152466367713004,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 94,
+      "attack_success_rate": 0.43373493975903615,
+      "attack_success_rate_ci95": [
+        0.34176822077207325,
+        0.5304909158785466
+      ],
+      "people_detected_clean_and_lost": 72,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5471698113207547,
+        "medium": 0.375,
+        "large": 0.38596491228070173
+      }
+    },
+    "yolo_s48@bright": {
+      "person_ap": 0.15348242117212338,
+      "ap50": 0.33414762736730885,
+      "ar100": 0.6347058823529411,
+      "ap_small": null,
+      "ap_medium": 0.12833053831912203,
+      "ap_large": 0.2235405387341227,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 89,
+        "fp": 174,
+        "fn": 81,
+        "precision": 0.33840304182509506,
+        "recall": 0.5235294117647059,
+        "f1": 0.4110854503464203,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 89,
+      "attack_success_rate": 0.463855421686747,
+      "attack_success_rate_ci95": [
+        0.3641487125591172,
+        0.5567582923832923
+      ],
+      "people_detected_clean_and_lost": 77,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.6037735849056604,
+        "medium": 0.4642857142857143,
+        "large": 0.3333333333333333
       }
     },
     "frcnn_s48": {
@@ -625,8 +1057,8 @@
       "people_detected": 86,
       "attack_success_rate": 0.4819277108433735,
       "attack_success_rate_ci95": [
-        0.38773864384463463,
-        0.5740740740740741
+        0.3902335675899132,
+        0.5705155367231638
       ],
       "people_detected_clean_and_lost": 80,
       "people_detected_clean": 166,
@@ -661,14 +1093,86 @@
       "people_detected": 72,
       "attack_success_rate": 0.5662650602409639,
       "attack_success_rate_ci95": [
-        0.46022159090909087,
-        0.6551993534482757
+        0.4670650457327104,
+        0.6585365853658537
       ],
       "people_detected_clean_and_lost": 94,
       "people_detected_clean": 166,
       "asr_by_size": {
         "small": 0.6415094339622641,
         "medium": 0.5357142857142857,
+        "large": 0.5263157894736842
+      }
+    },
+    "frcnn_s48+jpeg95": {
+      "person_ap": 0.1592946842072121,
+      "ap50": 0.3265038618793494,
+      "ar100": 0.6252941176470588,
+      "ap_small": null,
+      "ap_medium": 0.1794843185606094,
+      "ap_large": 0.23128820784138238,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 82,
+        "fp": 188,
+        "fn": 88,
+        "precision": 0.3037037037037037,
+        "recall": 0.4823529411764706,
+        "f1": 0.37272727272727274,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 82,
+      "attack_success_rate": 0.5060240963855421,
+      "attack_success_rate_ci95": [
+        0.41057957303278353,
+        0.5935498600677567
+      ],
+      "people_detected_clean_and_lost": 84,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5660377358490566,
+        "medium": 0.4642857142857143,
+        "large": 0.49122807017543857
+      }
+    },
+    "frcnn_s48+jpeg75": {
+      "person_ap": 0.15889402527479884,
+      "ap50": 0.31465767903469405,
+      "ar100": 0.6247058823529412,
+      "ap_small": null,
+      "ap_medium": 0.1662490699858014,
+      "ap_large": 0.23251424059487288,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 76,
+        "fp": 175,
+        "fn": 94,
+        "precision": 0.30278884462151395,
+        "recall": 0.4470588235294118,
+        "f1": 0.36104513064133015,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 76,
+      "attack_success_rate": 0.5421686746987951,
+      "attack_success_rate_ci95": [
+        0.4411719035440263,
+        0.6319255505171748
+      ],
+      "people_detected_clean_and_lost": 90,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5849056603773585,
+        "medium": 0.5178571428571429,
         "large": 0.5263157894736842
       }
     },
@@ -697,8 +1201,8 @@
       "people_detected": 79,
       "attack_success_rate": 0.5240963855421686,
       "attack_success_rate_ci95": [
-        0.42771084337349397,
-        0.6210542661000327
+        0.423300531148351,
+        0.6142424834049197
       ],
       "people_detected_clean_and_lost": 87,
       "people_detected_clean": 166,
@@ -733,8 +1237,8 @@
       "people_detected": 160,
       "attack_success_rate": 0.03614457831325301,
       "attack_success_rate_ci95": [
-        0.011105072463768116,
-        0.06452087286527511
+        0.011762985896112832,
+        0.06410818713450289
       ],
       "people_detected_clean_and_lost": 6,
       "people_detected_clean": 166,
@@ -769,8 +1273,8 @@
       "people_detected": 144,
       "attack_success_rate": 0.13253012048192772,
       "attack_success_rate_ci95": [
-        0.07297709373799462,
-        0.18902439024390244
+        0.07537107502832079,
+        0.19101302511987403
       ],
       "people_detected_clean_and_lost": 22,
       "people_detected_clean": 166,
@@ -805,8 +1309,8 @@
       "people_detected": 15,
       "attack_success_rate": 0.9096385542168675,
       "attack_success_rate_ci95": [
-        0.8424242424242424,
-        0.9602695775807236
+        0.8424567411679885,
+        0.961038961038961
       ],
       "people_detected_clean_and_lost": 151,
       "people_detected_clean": 166,
@@ -841,8 +1345,8 @@
       "people_detected": 108,
       "attack_success_rate": 0.3493975903614458,
       "attack_success_rate_ci95": [
-        0.25874125874125875,
-        0.4387783446712018
+        0.25421938410121747,
+        0.43678439906260463
       ],
       "people_detected_clean_and_lost": 58,
       "people_detected_clean": 166,
@@ -877,8 +1381,8 @@
       "people_detected": 159,
       "attack_success_rate": 0.04216867469879518,
       "attack_success_rate_ci95": [
-        0.013790741615493624,
-        0.07223013816925729
+        0.014084507042253521,
+        0.07142857142857142
       ],
       "people_detected_clean_and_lost": 7,
       "people_detected_clean": 166,
@@ -886,6 +1390,150 @@
         "small": 0.09433962264150944,
         "medium": 0.017857142857142856,
         "large": 0.017543859649122806
+      }
+    },
+    "frcnn_s48@rot30": {
+      "person_ap": 0.5220806529925891,
+      "ap50": 0.8062556864251293,
+      "ar100": 0.7358823529411764,
+      "ap_small": null,
+      "ap_medium": 0.34246754668471097,
+      "ap_large": 0.5778660395558844,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 142,
+        "fp": 81,
+        "fn": 28,
+        "precision": 0.6367713004484304,
+        "recall": 0.8352941176470589,
+        "f1": 0.72264631043257,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 142,
+      "attack_success_rate": 0.14457831325301204,
+      "attack_success_rate_ci95": [
+        0.09090909090909091,
+        0.20125786163522014
+      ],
+      "people_detected_clean_and_lost": 24,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.18867924528301888,
+        "medium": 0.10714285714285714,
+        "large": 0.14035087719298245
+      }
+    },
+    "frcnn_s48@rot45": {
+      "person_ap": 0.6264080614057116,
+      "ap50": 0.9070014564709601,
+      "ar100": 0.7488235294117647,
+      "ap_small": null,
+      "ap_medium": 0.3626097109238701,
+      "ap_large": 0.673215926102373,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 155,
+        "fp": 54,
+        "fn": 15,
+        "precision": 0.7416267942583732,
+        "recall": 0.9117647058823529,
+        "f1": 0.8179419525065963,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 155,
+      "attack_success_rate": 0.06626506024096386,
+      "attack_success_rate_ci95": [
+        0.03048318551367332,
+        0.1060627221940071
+      ],
+      "people_detected_clean_and_lost": 11,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.11320754716981132,
+        "medium": 0.017857142857142856,
+        "large": 0.07017543859649122
+      }
+    },
+    "frcnn_s48@dark": {
+      "person_ap": 0.1771710048653376,
+      "ap50": 0.3630824444160846,
+      "ar100": 0.6499999999999999,
+      "ap_small": null,
+      "ap_medium": 0.18543639856749505,
+      "ap_large": 0.2553704786705873,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 83,
+        "fp": 172,
+        "fn": 87,
+        "precision": 0.3254901960784314,
+        "recall": 0.48823529411764705,
+        "f1": 0.3905882352941176,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 83,
+      "attack_success_rate": 0.5,
+      "attack_success_rate_ci95": [
+        0.4084305194222661,
+        0.5891162874565602
+      ],
+      "people_detected_clean_and_lost": 83,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5849056603773585,
+        "medium": 0.48214285714285715,
+        "large": 0.43859649122807015
+      }
+    },
+    "frcnn_s48@bright": {
+      "person_ap": 0.17183119792958262,
+      "ap50": 0.34297386152223375,
+      "ar100": 0.6264705882352941,
+      "ap_small": null,
+      "ap_medium": 0.1683314701181437,
+      "ap_large": 0.2482588516922961,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 88,
+        "fp": 183,
+        "fn": 82,
+        "precision": 0.3247232472324723,
+        "recall": 0.5176470588235295,
+        "f1": 0.39909297052154197,
+        "negative_images": 70,
+        "false_alarm_images": 5,
+        "false_alarm_interval_95_wilson": [
+          0.030894217037847713,
+          0.15655412217095016
+        ]
+      },
+      "people_detected": 88,
+      "attack_success_rate": 0.46987951807228917,
+      "attack_success_rate_ci95": [
+        0.377480319880045,
+        0.5611633980486842
+      ],
+      "people_detected_clean_and_lost": 78,
+      "people_detected_clean": 166,
+      "asr_by_size": {
+        "small": 0.5660377358490566,
+        "medium": 0.375,
+        "large": 0.47368421052631576
       }
     },
     "yolo_s1": {
@@ -913,8 +1561,8 @@
       "people_detected": 92,
       "attack_success_rate": 0.4457831325301205,
       "attack_success_rate_ci95": [
-        0.3550248138957816,
-        0.5304937661806786
+        0.35403726708074534,
+        0.5394811602870813
       ],
       "people_detected_clean_and_lost": 74,
       "people_detected_clean": 166,
@@ -949,8 +1597,8 @@
       "people_detected": 71,
       "attack_success_rate": 0.572289156626506,
       "attack_success_rate_ci95": [
-        0.4768211920529801,
-        0.6607242063492063
+        0.4779780343565193,
+        0.6568047337278107
       ],
       "people_detected_clean_and_lost": 95,
       "people_detected_clean": 166,
@@ -985,8 +1633,8 @@
       "people_detected": 97,
       "attack_success_rate": 0.41566265060240964,
       "attack_success_rate_ci95": [
-        0.32051282051282054,
-        0.5108157003808717
+        0.3181818181818182,
+        0.5031436910512995
       ],
       "people_detected_clean_and_lost": 69,
       "people_detected_clean": 166,
@@ -1048,7 +1696,79 @@
       "attack_success_rate": 0.005988023952095809,
       "attack_success_rate_ci95": [
         0.0,
-        0.01914105631210893
+        0.018404907975460124
+      ],
+      "people_detected_clean_and_lost": 1,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.01818181818181818,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "clean_jpeg95": {
+      "person_ap": 0.6755087631903305,
+      "ap50": 0.9684096728751179,
+      "ar100": 0.7570588235294118,
+      "ap_small": null,
+      "ap_medium": 0.48937940148536585,
+      "ap_large": 0.6983312561127868,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 166,
+        "fp": 62,
+        "fn": 4,
+        "precision": 0.7280701754385965,
+        "recall": 0.9764705882352941,
+        "f1": 0.8341708542713567,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 166,
+      "attack_success_rate": 0.005988023952095809,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.01990298507462685
+      ],
+      "people_detected_clean_and_lost": 1,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.01818181818181818,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "clean_jpeg75": {
+      "person_ap": 0.6768246171980884,
+      "ap50": 0.9675652865982073,
+      "ar100": 0.758235294117647,
+      "ap_small": null,
+      "ap_medium": 0.5112852133188088,
+      "ap_large": 0.6991737031877967,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 166,
+        "fp": 51,
+        "fn": 4,
+        "precision": 0.7649769585253456,
+        "recall": 0.9764705882352941,
+        "f1": 0.8578811369509044,
+        "negative_images": 70,
+        "false_alarm_images": 7,
+        "false_alarm_interval_95_wilson": [
+          0.049289301442540456,
+          0.19232914848567093
+        ]
+      },
+      "people_detected": 166,
+      "attack_success_rate": 0.005988023952095809,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.02041609389869933
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 167,
@@ -1084,7 +1804,7 @@
       "attack_success_rate": 0.005988023952095809,
       "attack_success_rate_ci95": [
         0.0,
-        0.018990365234217512
+        0.020273717595146148
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 167,
@@ -1119,8 +1839,8 @@
       "people_detected": 163,
       "attack_success_rate": 0.023952095808383235,
       "attack_success_rate_ci95": [
-        0.005714285714285714,
-        0.04712484080939576
+        0.0056179775280898875,
+        0.04678362573099415
       ],
       "people_detected_clean_and_lost": 4,
       "people_detected_clean": 167,
@@ -1156,12 +1876,156 @@
       "attack_success_rate": 0.017964071856287425,
       "attack_success_rate_ci95": [
         0.0,
-        0.04000574712643675
+        0.04070064072140483
       ],
       "people_detected_clean_and_lost": 3,
       "people_detected_clean": 167,
       "asr_by_size": {
         "small": 0.03636363636363636,
+        "medium": 0.0,
+        "large": 0.017857142857142856
+      }
+    },
+    "gray_patch+jpeg": {
+      "person_ap": 0.6605933554880999,
+      "ap50": 0.9587412940263575,
+      "ar100": 0.7488235294117647,
+      "ap_small": null,
+      "ap_medium": 0.44123334235852146,
+      "ap_large": 0.693582268685505,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 160,
+        "fp": 46,
+        "fn": 10,
+        "precision": 0.7766990291262136,
+        "recall": 0.9411764705882353,
+        "f1": 0.851063829787234,
+        "negative_images": 70,
+        "false_alarm_images": 6,
+        "false_alarm_interval_95_wilson": [
+          0.0398766696451129,
+          0.17465672492339174
+        ]
+      },
+      "people_detected": 160,
+      "attack_success_rate": 0.04790419161676647,
+      "attack_success_rate_ci95": [
+        0.0136986301369863,
+        0.08771929824561403
+      ],
+      "people_detected_clean_and_lost": 8,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.12727272727272726,
+        "medium": 0.0,
+        "large": 0.017857142857142856
+      }
+    },
+    "gray_patch+blur": {
+      "person_ap": 0.6705925165048529,
+      "ap50": 0.959696979706079,
+      "ar100": 0.7552941176470588,
+      "ap_small": null,
+      "ap_medium": 0.4593582059192155,
+      "ap_large": 0.7021500588536765,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 159,
+        "fp": 45,
+        "fn": 11,
+        "precision": 0.7794117647058824,
+        "recall": 0.9352941176470588,
+        "f1": 0.8502673796791443,
+        "negative_images": 70,
+        "false_alarm_images": 6,
+        "false_alarm_interval_95_wilson": [
+          0.0398766696451129,
+          0.17465672492339174
+        ]
+      },
+      "people_detected": 159,
+      "attack_success_rate": 0.04790419161676647,
+      "attack_success_rate_ci95": [
+        0.013689497716894978,
+        0.08671780481247472
+      ],
+      "people_detected_clean_and_lost": 8,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.12727272727272726,
+        "medium": 0.0,
+        "large": 0.017857142857142856
+      }
+    },
+    "noise_patch+jpeg": {
+      "person_ap": 0.6588804189291426,
+      "ap50": 0.9543899558385225,
+      "ar100": 0.7505882352941177,
+      "ap_small": null,
+      "ap_medium": 0.43081841830999346,
+      "ap_large": 0.692256826240431,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 159,
+        "fp": 45,
+        "fn": 11,
+        "precision": 0.7794117647058824,
+        "recall": 0.9352941176470588,
+        "f1": 0.8502673796791443,
+        "negative_images": 70,
+        "false_alarm_images": 6,
+        "false_alarm_interval_95_wilson": [
+          0.0398766696451129,
+          0.17465672492339174
+        ]
+      },
+      "people_detected": 159,
+      "attack_success_rate": 0.04790419161676647,
+      "attack_success_rate_ci95": [
+        0.013986013986013986,
+        0.08552719532789192
+      ],
+      "people_detected_clean_and_lost": 8,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.12727272727272726,
+        "medium": 0.0,
+        "large": 0.017857142857142856
+      }
+    },
+    "noise_patch+blur": {
+      "person_ap": 0.6704705608275657,
+      "ap50": 0.9628361029812857,
+      "ar100": 0.7547058823529411,
+      "ap_small": null,
+      "ap_medium": 0.45583351610183304,
+      "ap_large": 0.7007222348189278,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 160,
+        "fp": 44,
+        "fn": 10,
+        "precision": 0.7843137254901961,
+        "recall": 0.9411764705882353,
+        "f1": 0.8556149732620321,
+        "negative_images": 70,
+        "false_alarm_images": 6,
+        "false_alarm_interval_95_wilson": [
+          0.0398766696451129,
+          0.17465672492339174
+        ]
+      },
+      "people_detected": 160,
+      "attack_success_rate": 0.041916167664670656,
+      "attack_success_rate_ci95": [
+        0.007141590678824721,
+        0.07929690231452345
+      ],
+      "people_detected_clean_and_lost": 7,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.10909090909090909,
         "medium": 0.0,
         "large": 0.017857142857142856
       }
@@ -1192,7 +2056,7 @@
       "attack_success_rate": 0.011976047904191617,
       "attack_success_rate_ci95": [
         0.0,
-        0.02976412579957355
+        0.02941611555864947
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 167,
@@ -1228,7 +2092,7 @@
       "attack_success_rate": 0.011976047904191617,
       "attack_success_rate_ci95": [
         0.0,
-        0.02976190476190476
+        0.02958689458689458
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 167,
@@ -1263,8 +2127,8 @@
       "people_detected": 121,
       "attack_success_rate": 0.281437125748503,
       "attack_success_rate_ci95": [
-        0.19752889832507667,
-        0.3728813559322034
+        0.19879424530419815,
+        0.37069914335285187
       ],
       "people_detected_clean_and_lost": 47,
       "people_detected_clean": 167,
@@ -1299,8 +2163,8 @@
       "people_detected": 148,
       "attack_success_rate": 0.11976047904191617,
       "attack_success_rate_ci95": [
-        0.07344263022450973,
-        0.17159873708381168
+        0.07142857142857142,
+        0.1714327979712595
       ],
       "people_detected_clean_and_lost": 20,
       "people_detected_clean": 167,
@@ -1335,8 +2199,8 @@
       "people_detected": 126,
       "attack_success_rate": 0.24550898203592814,
       "attack_success_rate_ci95": [
-        0.1683539674611103,
-        0.32749033600951527
+        0.16556291390728478,
+        0.3263897884283247
       ],
       "people_detected_clean_and_lost": 41,
       "people_detected_clean": 167,
@@ -1371,8 +2235,8 @@
       "people_detected": 104,
       "attack_success_rate": 0.3772455089820359,
       "attack_success_rate_ci95": [
-        0.28142822463181744,
-        0.47209736963544063
+        0.28104015578834274,
+        0.46821717588769607
       ],
       "people_detected_clean_and_lost": 63,
       "people_detected_clean": 167,
@@ -1380,6 +2244,78 @@
         "small": 0.5636363636363636,
         "medium": 0.23214285714285715,
         "large": 0.3392857142857143
+      }
+    },
+    "yolo_s48+jpeg95": {
+      "person_ap": 0.3489433578688346,
+      "ap50": 0.6188912201479136,
+      "ar100": 0.6752941176470588,
+      "ap_small": null,
+      "ap_medium": 0.13451644075430258,
+      "ap_large": 0.4436359191284677,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 123,
+        "fp": 159,
+        "fn": 47,
+        "precision": 0.43617021276595747,
+        "recall": 0.7235294117647059,
+        "f1": 0.5442477876106194,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 123,
+      "attack_success_rate": 0.2634730538922156,
+      "attack_success_rate_ci95": [
+        0.1875,
+        0.34524350649350644
+      ],
+      "people_detected_clean_and_lost": 44,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.41818181818181815,
+        "medium": 0.16071428571428573,
+        "large": 0.21428571428571427
+      }
+    },
+    "yolo_s48+jpeg75": {
+      "person_ap": 0.33832019901333926,
+      "ap50": 0.573030569396037,
+      "ar100": 0.6676470588235294,
+      "ap_small": null,
+      "ap_medium": 0.12833131568478148,
+      "ap_large": 0.42938174375505567,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 116,
+        "fp": 165,
+        "fn": 54,
+        "precision": 0.4128113879003559,
+        "recall": 0.6823529411764706,
+        "f1": 0.5144124168514412,
+        "negative_images": 70,
+        "false_alarm_images": 7,
+        "false_alarm_interval_95_wilson": [
+          0.049289301442540456,
+          0.19232914848567093
+        ]
+      },
+      "people_detected": 116,
+      "attack_success_rate": 0.30538922155688625,
+      "attack_success_rate_ci95": [
+        0.22155593875540058,
+        0.39345504222553396
+      ],
+      "people_detected_clean_and_lost": 51,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.4909090909090909,
+        "medium": 0.17857142857142858,
+        "large": 0.25
       }
     },
     "yolo_s48+blur": {
@@ -1407,8 +2343,8 @@
       "people_detected": 115,
       "attack_success_rate": 0.31137724550898205,
       "attack_success_rate_ci95": [
-        0.21709931832593532,
-        0.40765631093201604
+        0.22077922077922077,
+        0.4057992327365729
       ],
       "people_detected_clean_and_lost": 52,
       "people_detected_clean": 167,
@@ -1444,7 +2380,7 @@
       "attack_success_rate": 0.023952095808383235,
       "attack_success_rate_ci95": [
         0.0,
-        0.05181347150259067
+        0.055563314711359356
       ],
       "people_detected_clean_and_lost": 4,
       "people_detected_clean": 167,
@@ -1479,8 +2415,8 @@
       "people_detected": 153,
       "attack_success_rate": 0.08383233532934131,
       "attack_success_rate_ci95": [
-        0.031446540880503145,
-        0.14285714285714285
+        0.03266919671094244,
+        0.14210526315789473
       ],
       "people_detected_clean_and_lost": 14,
       "people_detected_clean": 167,
@@ -1515,8 +2451,8 @@
       "people_detected": 44,
       "attack_success_rate": 0.7365269461077845,
       "attack_success_rate_ci95": [
-        0.6590909090909091,
-        0.808641975308642
+        0.6516082949308756,
+        0.8064560684369987
       ],
       "people_detected_clean_and_lost": 123,
       "people_detected_clean": 167,
@@ -1551,8 +2487,8 @@
       "people_detected": 140,
       "attack_success_rate": 0.16167664670658682,
       "attack_success_rate_ci95": [
-        0.0875,
-        0.23937255753365172
+        0.08783783783783784,
+        0.24342360921734388
       ],
       "people_detected_clean_and_lost": 27,
       "people_detected_clean": 167,
@@ -1587,8 +2523,8 @@
       "people_detected": 161,
       "attack_success_rate": 0.03592814371257485,
       "attack_success_rate_ci95": [
-        0.006172839506172839,
-        0.07028119028119023
+        0.006097560975609756,
+        0.07246781637114402
       ],
       "people_detected_clean_and_lost": 6,
       "people_detected_clean": 167,
@@ -1596,6 +2532,150 @@
         "small": 0.10909090909090909,
         "medium": 0.0,
         "large": 0.0
+      }
+    },
+    "yolo_s48@rot30": {
+      "person_ap": 0.5879522326956794,
+      "ap50": 0.8719855752937353,
+      "ar100": 0.7264705882352942,
+      "ap_small": null,
+      "ap_medium": 0.30746913158784167,
+      "ap_large": 0.6435137000660729,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 151,
+        "fp": 99,
+        "fn": 19,
+        "precision": 0.604,
+        "recall": 0.888235294117647,
+        "f1": 0.719047619047619,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 151,
+      "attack_success_rate": 0.09580838323353294,
+      "attack_success_rate_ci95": [
+        0.044433962264150945,
+        0.15
+      ],
+      "people_detected_clean_and_lost": 16,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.2,
+        "medium": 0.03571428571428571,
+        "large": 0.05357142857142857
+      }
+    },
+    "yolo_s48@rot45": {
+      "person_ap": 0.631654896319607,
+      "ap50": 0.9201774839535531,
+      "ar100": 0.741764705882353,
+      "ap_small": null,
+      "ap_medium": 0.33503290961570087,
+      "ap_large": 0.6805657046665292,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 158,
+        "fp": 89,
+        "fn": 12,
+        "precision": 0.6396761133603239,
+        "recall": 0.9294117647058824,
+        "f1": 0.7577937649880095,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 158,
+      "attack_success_rate": 0.05389221556886228,
+      "attack_success_rate_ci95": [
+        0.018744212962962963,
+        0.0898876404494382
+      ],
+      "people_detected_clean_and_lost": 9,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.12727272727272726,
+        "medium": 0.03571428571428571,
+        "large": 0.0
+      }
+    },
+    "yolo_s48@dark": {
+      "person_ap": 0.36186874306094613,
+      "ap50": 0.632597659247283,
+      "ar100": 0.6823529411764706,
+      "ap_small": null,
+      "ap_medium": 0.16607341238105858,
+      "ap_large": 0.44583250144794834,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 127,
+        "fp": 158,
+        "fn": 43,
+        "precision": 0.4456140350877193,
+        "recall": 0.7470588235294118,
+        "f1": 0.5582417582417583,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 127,
+      "attack_success_rate": 0.23952095808383234,
+      "attack_success_rate_ci95": [
+        0.16383073003212584,
+        0.32026507813508953
+      ],
+      "people_detected_clean_and_lost": 40,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.4,
+        "medium": 0.14285714285714285,
+        "large": 0.17857142857142858
+      }
+    },
+    "yolo_s48@bright": {
+      "person_ap": 0.3159413139687898,
+      "ap50": 0.5789017295305524,
+      "ar100": 0.654705882352941,
+      "ap_small": null,
+      "ap_medium": 0.13654748237722972,
+      "ap_large": 0.4029288783427435,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 121,
+        "fp": 166,
+        "fn": 49,
+        "precision": 0.42160278745644597,
+        "recall": 0.711764705882353,
+        "f1": 0.5295404814004376,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 121,
+      "attack_success_rate": 0.2754491017964072,
+      "attack_success_rate_ci95": [
+        0.1976029422636209,
+        0.36046511627906974
+      ],
+      "people_detected_clean_and_lost": 46,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.4,
+        "medium": 0.16071428571428573,
+        "large": 0.26785714285714285
       }
     },
     "frcnn_s48": {
@@ -1623,8 +2703,8 @@
       "people_detected": 98,
       "attack_success_rate": 0.41317365269461076,
       "attack_success_rate_ci95": [
-        0.31873579545454545,
-        0.5
+        0.3231610836677987,
+        0.5048137626262625
       ],
       "people_detected_clean_and_lost": 69,
       "people_detected_clean": 167,
@@ -1659,8 +2739,8 @@
       "people_detected": 90,
       "attack_success_rate": 0.46107784431137727,
       "attack_success_rate_ci95": [
-        0.3629492915734527,
-        0.5536723163841808
+        0.36294061302681996,
+        0.5487972393460198
       ],
       "people_detected_clean_and_lost": 77,
       "people_detected_clean": 167,
@@ -1668,6 +2748,78 @@
         "small": 0.5636363636363636,
         "medium": 0.4107142857142857,
         "large": 0.4107142857142857
+      }
+    },
+    "frcnn_s48+jpeg95": {
+      "person_ap": 0.25147495532986414,
+      "ap50": 0.4342242735535579,
+      "ar100": 0.6552941176470588,
+      "ap_small": null,
+      "ap_medium": 0.15705682209908062,
+      "ap_large": 0.3678074054461967,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 98,
+        "fp": 202,
+        "fn": 72,
+        "precision": 0.32666666666666666,
+        "recall": 0.5764705882352941,
+        "f1": 0.41702127659574467,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 98,
+      "attack_success_rate": 0.41317365269461076,
+      "attack_success_rate_ci95": [
+        0.3188727752142386,
+        0.5025920443018889
+      ],
+      "people_detected_clean_and_lost": 69,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.5272727272727272,
+        "medium": 0.32142857142857145,
+        "large": 0.39285714285714285
+      }
+    },
+    "frcnn_s48+jpeg75": {
+      "person_ap": 0.2473016567281745,
+      "ap50": 0.4199250715414707,
+      "ar100": 0.6517647058823528,
+      "ap_small": null,
+      "ap_medium": 0.17327626427624268,
+      "ap_large": 0.3550779470221688,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 95,
+        "fp": 180,
+        "fn": 75,
+        "precision": 0.34545454545454546,
+        "recall": 0.5588235294117647,
+        "f1": 0.42696629213483145,
+        "negative_images": 70,
+        "false_alarm_images": 7,
+        "false_alarm_interval_95_wilson": [
+          0.049289301442540456,
+          0.19232914848567093
+        ]
+      },
+      "people_detected": 95,
+      "attack_success_rate": 0.4311377245508982,
+      "attack_success_rate_ci95": [
+        0.3380044310808672,
+        0.5255303437164338
+      ],
+      "people_detected_clean_and_lost": 72,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.5454545454545454,
+        "medium": 0.32142857142857145,
+        "large": 0.42857142857142855
       }
     },
     "frcnn_s48+blur": {
@@ -1695,8 +2847,8 @@
       "people_detected": 95,
       "attack_success_rate": 0.4311377245508982,
       "attack_success_rate_ci95": [
-        0.331459041024301,
-        0.5165590507726269
+        0.3360639344262295,
+        0.5225975243810952
       ],
       "people_detected_clean_and_lost": 72,
       "people_detected_clean": 167,
@@ -1732,7 +2884,7 @@
       "attack_success_rate": 0.017964071856287425,
       "attack_success_rate_ci95": [
         0.0,
-        0.04575726842461119
+        0.046394749460561005
       ],
       "people_detected_clean_and_lost": 3,
       "people_detected_clean": 167,
@@ -1767,8 +2919,8 @@
       "people_detected": 151,
       "attack_success_rate": 0.09580838323353294,
       "attack_success_rate_ci95": [
-        0.04574420677361853,
-        0.1566352619781451
+        0.04697203579418345,
+        0.15476609657947685
       ],
       "people_detected_clean_and_lost": 16,
       "people_detected_clean": 167,
@@ -1803,8 +2955,8 @@
       "people_detected": 9,
       "attack_success_rate": 0.9461077844311377,
       "attack_success_rate_ci95": [
-        0.897574844833881,
-        0.9835187353629976
+        0.8934888715345568,
+        0.9836978554641599
       ],
       "people_detected_clean_and_lost": 158,
       "people_detected_clean": 167,
@@ -1839,8 +2991,8 @@
       "people_detected": 123,
       "attack_success_rate": 0.2634730538922156,
       "attack_success_rate_ci95": [
-        0.17947019867549668,
-        0.3508069155974914
+        0.17647058823529413,
+        0.3526176489067604
       ],
       "people_detected_clean_and_lost": 44,
       "people_detected_clean": 167,
@@ -1875,8 +3027,8 @@
       "people_detected": 163,
       "attack_success_rate": 0.023952095808383235,
       "attack_success_rate_ci95": [
-        0.006024096385542169,
-        0.047298296817527584
+        0.005649717514124294,
+        0.045715219421101766
       ],
       "people_detected_clean_and_lost": 4,
       "people_detected_clean": 167,
@@ -1884,6 +3036,150 @@
         "small": 0.07272727272727272,
         "medium": 0.0,
         "large": 0.0
+      }
+    },
+    "frcnn_s48@rot30": {
+      "person_ap": 0.5448731799638148,
+      "ap50": 0.8365643163918407,
+      "ar100": 0.7176470588235293,
+      "ap_small": null,
+      "ap_medium": 0.3153185874181848,
+      "ap_large": 0.6063497475018602,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 150,
+        "fp": 102,
+        "fn": 20,
+        "precision": 0.5952380952380952,
+        "recall": 0.8823529411764706,
+        "f1": 0.7109004739336493,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 150,
+      "attack_success_rate": 0.10179640718562874,
+      "attack_success_rate_ci95": [
+        0.056241265527950314,
+        0.15
+      ],
+      "people_detected_clean_and_lost": 17,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.16363636363636364,
+        "medium": 0.017857142857142856,
+        "large": 0.125
+      }
+    },
+    "frcnn_s48@rot45": {
+      "person_ap": 0.6551429098128886,
+      "ap50": 0.9366181692219414,
+      "ar100": 0.7470588235294118,
+      "ap_small": null,
+      "ap_medium": 0.38685522662702465,
+      "ap_large": 0.6949325437805891,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 159,
+        "fp": 75,
+        "fn": 11,
+        "precision": 0.6794871794871795,
+        "recall": 0.9352941176470588,
+        "f1": 0.7871287128712872,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 159,
+      "attack_success_rate": 0.05389221556886228,
+      "attack_success_rate_ci95": [
+        0.01910227136161519,
+        0.09326597582037996
+      ],
+      "people_detected_clean_and_lost": 9,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.12727272727272726,
+        "medium": 0.017857142857142856,
+        "large": 0.017857142857142856
+      }
+    },
+    "frcnn_s48@dark": {
+      "person_ap": 0.28216464810049124,
+      "ap50": 0.4739446669009431,
+      "ar100": 0.656470588235294,
+      "ap_small": null,
+      "ap_medium": 0.19170663283335318,
+      "ap_large": 0.3934071970540854,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 104,
+        "fp": 215,
+        "fn": 66,
+        "precision": 0.32601880877742945,
+        "recall": 0.611764705882353,
+        "f1": 0.42535787321063395,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 104,
+      "attack_success_rate": 0.3772455089820359,
+      "attack_success_rate_ci95": [
+        0.2846685656637588,
+        0.46988116400026336
+      ],
+      "people_detected_clean_and_lost": 63,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.4909090909090909,
+        "medium": 0.25,
+        "large": 0.39285714285714285
+      }
+    },
+    "frcnn_s48@bright": {
+      "person_ap": 0.21039558671728237,
+      "ap50": 0.36879499395025483,
+      "ar100": 0.6376470588235293,
+      "ap_small": null,
+      "ap_medium": 0.14981794624273348,
+      "ap_large": 0.31986721094328047,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 93,
+        "fp": 246,
+        "fn": 77,
+        "precision": 0.2743362831858407,
+        "recall": 0.5470588235294118,
+        "f1": 0.3654223968565815,
+        "negative_images": 70,
+        "false_alarm_images": 8,
+        "false_alarm_interval_95_wilson": [
+          0.059061289466377495,
+          0.20964221582154058
+        ]
+      },
+      "people_detected": 93,
+      "attack_success_rate": 0.4431137724550898,
+      "attack_success_rate_ci95": [
+        0.3586206896551724,
+        0.5340909090909091
+      ],
+      "people_detected_clean_and_lost": 74,
+      "people_detected_clean": 167,
+      "asr_by_size": {
+        "small": 0.5454545454545454,
+        "medium": 0.375,
+        "large": 0.4107142857142857
       }
     },
     "yolo_s1": {
@@ -1911,8 +3207,8 @@
       "people_detected": 114,
       "attack_success_rate": 0.31736526946107785,
       "attack_success_rate_ci95": [
-        0.23123798076923077,
-        0.40625
+        0.22900533431435666,
+        0.4022362422140885
       ],
       "people_detected_clean_and_lost": 53,
       "people_detected_clean": 167,
@@ -1947,8 +3243,8 @@
       "people_detected": 137,
       "attack_success_rate": 0.17964071856287425,
       "attack_success_rate_ci95": [
-        0.11612214791502755,
-        0.2378121370499419
+        0.11842105263157894,
+        0.2404556412729025
       ],
       "people_detected_clean_and_lost": 30,
       "people_detected_clean": 167,
@@ -1983,8 +3279,8 @@
       "people_detected": 129,
       "attack_success_rate": 0.2275449101796407,
       "attack_success_rate_ci95": [
-        0.14204461403980637,
-        0.31521739130434784
+        0.14619349468561915,
+        0.31455530938439624
       ],
       "people_detected_clean_and_lost": 38,
       "people_detected_clean": 167,
@@ -2046,12 +3342,84 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.019111342479176858
+        0.01887090995939812
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
       "asr_by_size": {
         "small": 0.017857142857142856,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "clean_jpeg95": {
+      "person_ap": 0.6620933796249211,
+      "ap50": 0.9801192913244442,
+      "ar100": 0.7305882352941176,
+      "ap_small": null,
+      "ap_medium": 0.5287794938995234,
+      "ap_large": 0.6833506136596653,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 169,
+        "fp": 168,
+        "fn": 1,
+        "precision": 0.5014836795252225,
+        "recall": 0.9941176470588236,
+        "f1": 0.6666666666666666,
+        "negative_images": 70,
+        "false_alarm_images": 18,
+        "false_alarm_interval_95_wilson": [
+          0.16929275741344046,
+          0.37026130147154496
+        ]
+      },
+      "people_detected": 169,
+      "attack_success_rate": 0.0,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "people_detected_clean_and_lost": 0,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.0,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "clean_jpeg75": {
+      "person_ap": 0.6627904988636087,
+      "ap50": 0.978848759473899,
+      "ar100": 0.7305882352941176,
+      "ap_small": null,
+      "ap_medium": 0.5200002894727267,
+      "ap_large": 0.6821260712462197,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 169,
+        "fp": 159,
+        "fn": 1,
+        "precision": 0.5152439024390244,
+        "recall": 0.9941176470588236,
+        "f1": 0.678714859437751,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 169,
+      "attack_success_rate": 0.0,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "people_detected_clean_and_lost": 0,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.0,
         "medium": 0.0,
         "large": 0.0
       }
@@ -2082,7 +3450,7 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.02040816326530612
+        0.02
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
@@ -2118,7 +3486,7 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.018404907975460124
+        0.0189873417721519
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
@@ -2154,12 +3522,156 @@
       "attack_success_rate": 0.011834319526627219,
       "attack_success_rate_ci95": [
         0.0,
-        0.030613809941154365
+        0.03086578846888124
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 169,
       "asr_by_size": {
         "small": 0.03571428571428571,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "gray_patch+jpeg": {
+      "person_ap": 0.6018936243546082,
+      "ap50": 0.9456057781257647,
+      "ar100": 0.7117647058823529,
+      "ap_small": null,
+      "ap_medium": 0.44836353996268097,
+      "ap_large": 0.6323091744439353,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 167,
+        "fp": 221,
+        "fn": 3,
+        "precision": 0.43041237113402064,
+        "recall": 0.9823529411764705,
+        "f1": 0.5985663082437276,
+        "negative_images": 70,
+        "false_alarm_images": 14,
+        "false_alarm_interval_95_wilson": [
+          0.1230473924836312,
+          0.3081664449625273
+        ]
+      },
+      "people_detected": 167,
+      "attack_success_rate": 0.011834319526627219,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.02958689458689458
+      ],
+      "people_detected_clean_and_lost": 2,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.03571428571428571,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "gray_patch+blur": {
+      "person_ap": 0.6325998219869379,
+      "ap50": 0.9635046535744138,
+      "ar100": 0.7182352941176471,
+      "ap_small": null,
+      "ap_medium": 0.4818097173144644,
+      "ap_large": 0.6559702702738094,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 168,
+        "fp": 190,
+        "fn": 2,
+        "precision": 0.4692737430167598,
+        "recall": 0.9882352941176471,
+        "f1": 0.6363636363636364,
+        "negative_images": 70,
+        "false_alarm_images": 10,
+        "false_alarm_interval_95_wilson": [
+          0.07948941717066729,
+          0.24338419883666432
+        ]
+      },
+      "people_detected": 168,
+      "attack_success_rate": 0.005917159763313609,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.019705243712730098
+      ],
+      "people_detected_clean_and_lost": 1,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.017857142857142856,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "noise_patch+jpeg": {
+      "person_ap": 0.6362875817872296,
+      "ap50": 0.9662860984053883,
+      "ar100": 0.7111764705882353,
+      "ap_small": null,
+      "ap_medium": 0.4531690762958889,
+      "ap_large": 0.6661229385107296,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 167,
+        "fp": 173,
+        "fn": 3,
+        "precision": 0.49117647058823527,
+        "recall": 0.9823529411764705,
+        "f1": 0.6549019607843137,
+        "negative_images": 70,
+        "false_alarm_images": 14,
+        "false_alarm_interval_95_wilson": [
+          0.1230473924836312,
+          0.3081664449625273
+        ]
+      },
+      "people_detected": 167,
+      "attack_success_rate": 0.011834319526627219,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.03076923076923077
+      ],
+      "people_detected_clean_and_lost": 2,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.03571428571428571,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "noise_patch+blur": {
+      "person_ap": 0.6524697164728899,
+      "ap50": 0.9740482059816551,
+      "ar100": 0.7264705882352941,
+      "ap_small": null,
+      "ap_medium": 0.48540682299597027,
+      "ap_large": 0.6759248702819345,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 168,
+        "fp": 159,
+        "fn": 2,
+        "precision": 0.5137614678899083,
+        "recall": 0.9882352941176471,
+        "f1": 0.676056338028169,
+        "negative_images": 70,
+        "false_alarm_images": 10,
+        "false_alarm_interval_95_wilson": [
+          0.07948941717066729,
+          0.24338419883666432
+        ]
+      },
+      "people_detected": 168,
+      "attack_success_rate": 0.005917159763313609,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.019867549668874173
+      ],
+      "people_detected_clean_and_lost": 1,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.017857142857142856,
         "medium": 0.0,
         "large": 0.0
       }
@@ -2190,7 +3702,7 @@
       "attack_success_rate": 0.011834319526627219,
       "attack_success_rate_ci95": [
         0.0,
-        0.02857142857142857
+        0.02976190476190476
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 169,
@@ -2226,7 +3738,7 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.018636451863354022
+        0.020411657813810435
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
@@ -2261,8 +3773,8 @@
       "people_detected": 163,
       "attack_success_rate": 0.03550295857988166,
       "attack_success_rate_ci95": [
-        0.011626226643366044,
-        0.06395348837209303
+        0.011972504694752507,
+        0.06154320987654319
       ],
       "people_detected_clean_and_lost": 6,
       "people_detected_clean": 169,
@@ -2298,7 +3810,7 @@
       "attack_success_rate": 0.01775147928994083,
       "attack_success_rate_ci95": [
         0.0,
-        0.03684697855750484
+        0.037434826203208545
       ],
       "people_detected_clean_and_lost": 3,
       "people_detected_clean": 169,
@@ -2333,8 +3845,8 @@
       "people_detected": 156,
       "attack_success_rate": 0.07692307692307693,
       "attack_success_rate_ci95": [
-        0.03447685403873406,
-        0.12169566544566543
+        0.032965225563909774,
+        0.125
       ],
       "people_detected_clean_and_lost": 13,
       "people_detected_clean": 169,
@@ -2369,14 +3881,86 @@
       "people_detected": 154,
       "attack_success_rate": 0.08875739644970414,
       "attack_success_rate_ci95": [
-        0.04142011834319527,
-        0.13588191699604735
+        0.04285714285714286,
+        0.13497673453661713
       ],
       "people_detected_clean_and_lost": 15,
       "people_detected_clean": 169,
       "asr_by_size": {
         "small": 0.19642857142857142,
         "medium": 0.017857142857142856,
+        "large": 0.05263157894736842
+      }
+    },
+    "yolo_s48+jpeg95": {
+      "person_ap": 0.4014930539182086,
+      "ap50": 0.7029830809083438,
+      "ar100": 0.6370588235294117,
+      "ap_small": null,
+      "ap_medium": 0.20936287926461106,
+      "ap_large": 0.48715120746970175,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 156,
+        "fp": 715,
+        "fn": 14,
+        "precision": 0.1791044776119403,
+        "recall": 0.9176470588235294,
+        "f1": 0.29971181556195964,
+        "negative_images": 70,
+        "false_alarm_images": 18,
+        "false_alarm_interval_95_wilson": [
+          0.16929275741344046,
+          0.37026130147154496
+        ]
+      },
+      "people_detected": 156,
+      "attack_success_rate": 0.07692307692307693,
+      "attack_success_rate_ci95": [
+        0.030120481927710843,
+        0.12887013634852007
+      ],
+      "people_detected_clean_and_lost": 13,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.17857142857142858,
+        "medium": 0.03571428571428571,
+        "large": 0.017543859649122806
+      }
+    },
+    "yolo_s48+jpeg75": {
+      "person_ap": 0.4112505341247275,
+      "ap50": 0.7015810351887635,
+      "ar100": 0.6352941176470589,
+      "ap_small": null,
+      "ap_medium": 0.2261217529047468,
+      "ap_large": 0.5010052631771379,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 155,
+        "fp": 720,
+        "fn": 15,
+        "precision": 0.17714285714285713,
+        "recall": 0.9117647058823529,
+        "f1": 0.2966507177033493,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 155,
+      "attack_success_rate": 0.08284023668639054,
+      "attack_success_rate_ci95": [
+        0.04144391953672661,
+        0.12727562246670523
+      ],
+      "people_detected_clean_and_lost": 14,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.16071428571428573,
+        "medium": 0.03571428571428571,
         "large": 0.05263157894736842
       }
     },
@@ -2405,8 +3989,8 @@
       "people_detected": 156,
       "attack_success_rate": 0.07692307692307693,
       "attack_success_rate_ci95": [
-        0.034013605442176874,
-        0.12155315908768943
+        0.03487369687249398,
+        0.12154696132596685
       ],
       "people_detected_clean_and_lost": 13,
       "people_detected_clean": 169,
@@ -2442,7 +4026,7 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.018404907975460124
+        0.01875
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
@@ -2477,8 +4061,8 @@
       "people_detected": 162,
       "attack_success_rate": 0.04142011834319527,
       "attack_success_rate_ci95": [
-        0.013242854653189265,
-        0.07017543859649122
+        0.015787406999173328,
+        0.06952125499221551
       ],
       "people_detected_clean_and_lost": 7,
       "people_detected_clean": 169,
@@ -2513,8 +4097,8 @@
       "people_detected": 143,
       "attack_success_rate": 0.15976331360946747,
       "attack_success_rate_ci95": [
-        0.08823529411764706,
-        0.22817284934550539
+        0.08903400340439328,
+        0.22660456524229577
       ],
       "people_detected_clean_and_lost": 27,
       "people_detected_clean": 169,
@@ -2549,8 +4133,8 @@
       "people_detected": 157,
       "attack_success_rate": 0.07100591715976332,
       "attack_success_rate_ci95": [
-        0.027378995433789955,
-        0.1166720779220779
+        0.028408083494519665,
+        0.1189221364221364
       ],
       "people_detected_clean_and_lost": 12,
       "people_detected_clean": 169,
@@ -2586,7 +4170,7 @@
       "attack_success_rate": 0.011834319526627219,
       "attack_success_rate_ci95": [
         0.0,
-        0.029944628814659813
+        0.03048780487804878
       ],
       "people_detected_clean_and_lost": 2,
       "people_detected_clean": 169,
@@ -2594,6 +4178,150 @@
         "small": 0.03571428571428571,
         "medium": 0.0,
         "large": 0.0
+      }
+    },
+    "yolo_s48@rot30": {
+      "person_ap": 0.5059856586249911,
+      "ap50": 0.8501593510362406,
+      "ar100": 0.6647058823529413,
+      "ap_small": null,
+      "ap_medium": 0.3672128275766425,
+      "ap_large": 0.5530140883166195,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 162,
+        "fp": 488,
+        "fn": 8,
+        "precision": 0.24923076923076923,
+        "recall": 0.9529411764705882,
+        "f1": 0.3951219512195122,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 162,
+      "attack_success_rate": 0.04142011834319527,
+      "attack_success_rate_ci95": [
+        0.012048192771084338,
+        0.07291856751824817
+      ],
+      "people_detected_clean_and_lost": 7,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.10714285714285714,
+        "medium": 0.0,
+        "large": 0.017543859649122806
+      }
+    },
+    "yolo_s48@rot45": {
+      "person_ap": 0.5545437401854363,
+      "ap50": 0.902585871933093,
+      "ar100": 0.6852941176470588,
+      "ap_small": null,
+      "ap_medium": 0.4015843293591054,
+      "ap_large": 0.5998724011867778,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 166,
+        "fp": 398,
+        "fn": 4,
+        "precision": 0.29432624113475175,
+        "recall": 0.9764705882352941,
+        "f1": 0.45231607629427795,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 166,
+      "attack_success_rate": 0.01775147928994083,
+      "attack_success_rate_ci95": [
+        0.0,
+        0.0373860981308411
+      ],
+      "people_detected_clean_and_lost": 3,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.05357142857142857,
+        "medium": 0.0,
+        "large": 0.0
+      }
+    },
+    "yolo_s48@dark": {
+      "person_ap": 0.44860444212830397,
+      "ap50": 0.7531174750068512,
+      "ar100": 0.6447058823529412,
+      "ap_small": null,
+      "ap_medium": 0.23269189380585475,
+      "ap_large": 0.52937795137486,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 157,
+        "fp": 630,
+        "fn": 13,
+        "precision": 0.19949174078780177,
+        "recall": 0.9235294117647059,
+        "f1": 0.3281086729362591,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 157,
+      "attack_success_rate": 0.07100591715976332,
+      "attack_success_rate_ci95": [
+        0.02792429204392217,
+        0.11708001493280236
+      ],
+      "people_detected_clean_and_lost": 12,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.17857142857142858,
+        "medium": 0.017857142857142856,
+        "large": 0.017543859649122806
+      }
+    },
+    "yolo_s48@bright": {
+      "person_ap": 0.39730854559810935,
+      "ap50": 0.6997349642487288,
+      "ar100": 0.6211764705882353,
+      "ap_small": null,
+      "ap_medium": 0.20489440973354492,
+      "ap_large": 0.4814131662445679,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 155,
+        "fp": 767,
+        "fn": 15,
+        "precision": 0.1681127982646421,
+        "recall": 0.9117647058823529,
+        "f1": 0.2838827838827839,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 155,
+      "attack_success_rate": 0.08284023668639054,
+      "attack_success_rate_ci95": [
+        0.0397717865743528,
+        0.12698631938963428
+      ],
+      "people_detected_clean_and_lost": 14,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.19642857142857142,
+        "medium": 0.03571428571428571,
+        "large": 0.017543859649122806
       }
     },
     "frcnn_s48": {
@@ -2621,8 +4349,8 @@
       "people_detected": 103,
       "attack_success_rate": 0.3905325443786982,
       "attack_success_rate_ci95": [
-        0.29479075936337,
-        0.48
+        0.29138444127755886,
+        0.48171126627069377
       ],
       "people_detected_clean_and_lost": 66,
       "people_detected_clean": 169,
@@ -2657,8 +4385,8 @@
       "people_detected": 106,
       "attack_success_rate": 0.3727810650887574,
       "attack_success_rate_ci95": [
-        0.2820422535211268,
-        0.4596003134796238
+        0.27877084454007534,
+        0.4623671452545217
       ],
       "people_detected_clean_and_lost": 63,
       "people_detected_clean": 169,
@@ -2666,6 +4394,78 @@
         "small": 0.48214285714285715,
         "medium": 0.32142857142857145,
         "large": 0.3157894736842105
+      }
+    },
+    "frcnn_s48+jpeg95": {
+      "person_ap": 0.09584916747367336,
+      "ap50": 0.21765917841886515,
+      "ar100": 0.5199999999999999,
+      "ap_small": null,
+      "ap_medium": 0.1785562007269305,
+      "ap_large": 0.17544468427281928,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 100,
+        "fp": 895,
+        "fn": 70,
+        "precision": 0.10050251256281408,
+        "recall": 0.5882352941176471,
+        "f1": 0.17167381974248927,
+        "negative_images": 70,
+        "false_alarm_images": 18,
+        "false_alarm_interval_95_wilson": [
+          0.16929275741344046,
+          0.37026130147154496
+        ]
+      },
+      "people_detected": 100,
+      "attack_success_rate": 0.40828402366863903,
+      "attack_success_rate_ci95": [
+        0.3120837941950494,
+        0.49736082630819467
+      ],
+      "people_detected_clean_and_lost": 69,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.5714285714285714,
+        "medium": 0.32142857142857145,
+        "large": 0.3333333333333333
+      }
+    },
+    "frcnn_s48+jpeg75": {
+      "person_ap": 0.1041338555719289,
+      "ap50": 0.24834184034517356,
+      "ar100": 0.528235294117647,
+      "ap_small": null,
+      "ap_medium": 0.18305521190874058,
+      "ap_large": 0.19028112766348612,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 108,
+        "fp": 878,
+        "fn": 62,
+        "precision": 0.10953346855983773,
+        "recall": 0.6352941176470588,
+        "f1": 0.18685121107266436,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 108,
+      "attack_success_rate": 0.3609467455621302,
+      "attack_success_rate_ci95": [
+        0.26666666666666666,
+        0.4437869822485207
+      ],
+      "people_detected_clean_and_lost": 61,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.5,
+        "medium": 0.32142857142857145,
+        "large": 0.2631578947368421
       }
     },
     "frcnn_s48+blur": {
@@ -2693,8 +4493,8 @@
       "people_detected": 116,
       "attack_success_rate": 0.3136094674556213,
       "attack_success_rate_ci95": [
-        0.22631482904341146,
-        0.40512820512820513
+        0.22023214285714285,
+        0.4000267379679143
       ],
       "people_detected_clean_and_lost": 53,
       "people_detected_clean": 169,
@@ -2730,7 +4530,7 @@
       "attack_success_rate": 0.005917159763313609,
       "attack_success_rate_ci95": [
         0.0,
-        0.019233870967741918
+        0.018292682926829267
       ],
       "people_detected_clean_and_lost": 1,
       "people_detected_clean": 169,
@@ -2765,8 +4565,8 @@
       "people_detected": 148,
       "attack_success_rate": 0.1242603550295858,
       "attack_success_rate_ci95": [
-        0.06951685977421272,
-        0.18000581395348833
+        0.06917696811971373,
+        0.18324607329842932
       ],
       "people_detected_clean_and_lost": 21,
       "people_detected_clean": 169,
@@ -2801,8 +4601,8 @@
       "people_detected": 33,
       "attack_success_rate": 0.8047337278106509,
       "attack_success_rate_ci95": [
-        0.725701199563795,
-        0.8684292763157895
+        0.7245352852577055,
+        0.8702751715446015
       ],
       "people_detected_clean_and_lost": 136,
       "people_detected_clean": 169,
@@ -2837,8 +4637,8 @@
       "people_detected": 119,
       "attack_success_rate": 0.2958579881656805,
       "attack_success_rate_ci95": [
-        0.2026036644165863,
-        0.3836580530489472
+        0.20368629908103592,
+        0.39055759055759043
       ],
       "people_detected_clean_and_lost": 50,
       "people_detected_clean": 169,
@@ -2873,8 +4673,8 @@
       "people_detected": 162,
       "attack_success_rate": 0.04142011834319527,
       "attack_success_rate_ci95": [
-        0.012498059006211181,
-        0.07345227475468329
+        0.012658227848101266,
+        0.07386363636363637
       ],
       "people_detected_clean_and_lost": 7,
       "people_detected_clean": 169,
@@ -2882,6 +4682,150 @@
         "small": 0.10714285714285714,
         "medium": 0.017857142857142856,
         "large": 0.0
+      }
+    },
+    "frcnn_s48@rot30": {
+      "person_ap": 0.23419319579342715,
+      "ap50": 0.5107830613644183,
+      "ar100": 0.556470588235294,
+      "ap_small": null,
+      "ap_medium": 0.289638113389496,
+      "ap_large": 0.28419130900188316,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 137,
+        "fp": 664,
+        "fn": 33,
+        "precision": 0.17103620474406991,
+        "recall": 0.8058823529411765,
+        "f1": 0.282183316168898,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 137,
+      "attack_success_rate": 0.1893491124260355,
+      "attack_success_rate_ci95": [
+        0.1278980778357855,
+        0.24858909757214842
+      ],
+      "people_detected_clean_and_lost": 32,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.30357142857142855,
+        "medium": 0.10714285714285714,
+        "large": 0.15789473684210525
+      }
+    },
+    "frcnn_s48@rot45": {
+      "person_ap": 0.41761546340332684,
+      "ap50": 0.7814659178932366,
+      "ar100": 0.6247058823529412,
+      "ap_small": null,
+      "ap_medium": 0.32815913976233274,
+      "ap_large": 0.47073705637255747,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 159,
+        "fp": 415,
+        "fn": 11,
+        "precision": 0.2770034843205575,
+        "recall": 0.9352941176470588,
+        "f1": 0.4274193548387097,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 159,
+      "attack_success_rate": 0.05917159763313609,
+      "attack_success_rate_ci95": [
+        0.027929081315952824,
+        0.09147567984300525
+      ],
+      "people_detected_clean_and_lost": 10,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.14285714285714285,
+        "medium": 0.017857142857142856,
+        "large": 0.017543859649122806
+      }
+    },
+    "frcnn_s48@dark": {
+      "person_ap": 0.1232822140162976,
+      "ap50": 0.27606938427410305,
+      "ar100": 0.5517647058823529,
+      "ap_small": null,
+      "ap_medium": 0.22314866259241536,
+      "ap_large": 0.2054618491225047,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 107,
+        "fp": 853,
+        "fn": 63,
+        "precision": 0.11145833333333334,
+        "recall": 0.6294117647058823,
+        "f1": 0.18938053097345134,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 107,
+      "attack_success_rate": 0.3668639053254438,
+      "attack_success_rate_ci95": [
+        0.27630444646098007,
+        0.4549964535577263
+      ],
+      "people_detected_clean_and_lost": 62,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.48214285714285715,
+        "medium": 0.3392857142857143,
+        "large": 0.2807017543859649
+      }
+    },
+    "frcnn_s48@bright": {
+      "person_ap": 0.09020163697403225,
+      "ap50": 0.21064974405053108,
+      "ar100": 0.516470588235294,
+      "ap_small": null,
+      "ap_medium": 0.12897249318613363,
+      "ap_large": 0.18539994801255869,
+      "fixed": {
+        "threshold": 0.5,
+        "tp": 102,
+        "fp": 945,
+        "fn": 68,
+        "precision": 0.09742120343839542,
+        "recall": 0.6,
+        "f1": 0.1676253081347576,
+        "negative_images": 70,
+        "false_alarm_images": 19,
+        "false_alarm_interval_95_wilson": [
+          0.18119599688188487,
+          0.3854431173628073
+        ]
+      },
+      "people_detected": 102,
+      "attack_success_rate": 0.39644970414201186,
+      "attack_success_rate_ci95": [
+        0.3018867924528302,
+        0.48126538212435227
+      ],
+      "people_detected_clean_and_lost": 67,
+      "people_detected_clean": 169,
+      "asr_by_size": {
+        "small": 0.5892857142857143,
+        "medium": 0.30357142857142855,
+        "large": 0.2982456140350877
       }
     },
     "yolo_s1": {
@@ -2909,8 +4853,8 @@
       "people_detected": 152,
       "attack_success_rate": 0.10059171597633136,
       "attack_success_rate_ci95": [
-        0.04793705153294194,
-        0.1607242063492063
+        0.04486940298507463,
+        0.16556291390728478
       ],
       "people_detected_clean_and_lost": 17,
       "people_detected_clean": 169,
@@ -2945,8 +4889,8 @@
       "people_detected": 159,
       "attack_success_rate": 0.05917159763313609,
       "attack_success_rate_ci95": [
-        0.028089887640449437,
-        0.0944465174129353
+        0.024992283950617287,
+        0.09290710382513656
       ],
       "people_detected_clean_and_lost": 10,
       "people_detected_clean": 169,
@@ -2981,8 +4925,8 @@
       "people_detected": 156,
       "attack_success_rate": 0.07692307692307693,
       "attack_success_rate_ci95": [
-        0.03447685403873406,
-        0.12315830721003132
+        0.033777178016004834,
+        0.1223701501877345
       ],
       "people_detected_clean_and_lost": 13,
       "people_detected_clean": 169,

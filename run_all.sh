@@ -38,6 +38,7 @@ else
 fi
 
 mkdir -p runs/patch/final
+$PY scripts/sanity_checks.py --out runs/patch/final/sanity.txt
 $PY scripts/evaluate_patch.py \
   --patch yolo_s48=$SRC/yolo_s48/patch.pt --patch frcnn_s48=$SRC/frcnn_s48/patch.pt \
   --patch yolo_s1=$SRC/yolo_s1/patch.pt --patch yolo_s2=$SRC/yolo_s2/patch.pt \

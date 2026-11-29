@@ -49,10 +49,11 @@ def render_patch(patch: torch.Tensor, side: int, *, angle: float = 0.0, brightne
 
 
 def paste_patches(image: torch.Tensor, patch: torch.Tensor, boxes, fraction: float = PATCH_SIDE_FRACTION,
-                  augment: bool = False, squeeze: float = 1.0) -> torch.Tensor:
+                  augment: bool = False, squeeze: float = 1.0, fixed: dict | None = None) -> torch.Tensor:
     """Paste the patch at the centre of every (x1,y1,x2,y2) box of a 3xHxW image in [0,1].
 
     `squeeze` < 1 narrows the patch horizontally (cosine of a tilt angle) for viewing-angle tests.
+    `fixed` passes fixed render_patch options (angle, brightness, contrast) for test-time viewing conditions.
     """
     out = image.clone()
     height, width = image.shape[-2:]
@@ -63,6 +64,8 @@ def paste_patches(image: torch.Tensor, patch: torch.Tensor, boxes, fraction: flo
         if side < MIN_PATCH_SIDE or side > min(height, width):
             continue
         options = {"width": max(1, round(side * squeeze))} if squeeze != 1.0 else {}
+        if fixed:
+            options.update(fixed)
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         if augment:
             options = {

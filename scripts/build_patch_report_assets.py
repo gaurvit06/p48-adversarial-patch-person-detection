@@ -20,7 +20,8 @@ PATCHES = {"yolo_s48": "Yolo", "frcnn_s48": "Frcnn", "yolo_s1": "YoloSeedOne", "
            "yolo_person": "YoloPerson"}
 VARIANTS = {"": "Atk", "+jpeg": "Jpeg", "+blur": "Blur", "@scale010": "SizeTen", "@scale015": "SizeFifteen",
             "@scale030": "SizeThirty",
-            "@tilt30": "TiltThirty", "@tilt60": "TiltSixty"}
+            "@tilt30": "TiltThirty", "@tilt60": "TiltSixty", "+jpeg95": "JpegNinetyFive", "+jpeg75": "JpegSeventyFive",
+            "@rot30": "RotThirty", "@rot45": "RotFortyFive", "@dark": "Dark", "@bright": "Bright"}
 LABELS = {"yolo_s48": "YOLO patch", "frcnn_s48": "F-RCNN patch", "yolo_s1": "YOLO patch, seed 1",
           "yolo_s2": "YOLO patch, seed 2", "yolo_person": "YOLO, per-person loss"}
 
@@ -54,6 +55,9 @@ def main() -> None:
         for cond, (patch, variant) in {
             "clean": ("Clean", "Base"), "clean_jpeg": ("Clean", "Jpeg"), "clean_blur": ("Clean", "Blur"),
             "gray_patch": ("Gray", "Atk"), "noise_patch": ("Noise", "Atk"),
+            "clean_jpeg95": ("Clean", "JpegNinetyFive"), "clean_jpeg75": ("Clean", "JpegSeventyFive"),
+            "gray_patch+jpeg": ("Gray", "Jpeg"), "gray_patch+blur": ("Gray", "Blur"),
+            "noise_patch+jpeg": ("Noise", "Jpeg"), "noise_patch+blur": ("Noise", "Blur"),
         }.items():
             m = by[cond]
             macros[f"v{dname}{patch}{variant}Ap"] = ap(m)
@@ -146,6 +150,41 @@ def main() -> None:
              r"trained at 20\%), at 20\% after JPEG or blur, and at 20\% after horizontal foreshortening by $\cos 30^\circ$ or "
              r"$\cos 60^\circ$ (a tilted patch).}", r"\label{tab:ablation}", r"\end{table*}"]
     (OUT / "table_ablation.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    # Table 4: viewing conditions (rotation, brightness), attack success rate.
+    rows = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{llrrrrr}", r"\toprule",
+            r"Patch & Target & 20\% & rot 30$^\circ$ & rot 45$^\circ$ & dark & bright" + end, r"\midrule"]
+    for patch, short, detector in (("yolo_s48", "YOLO", "YOLOv8n"), ("frcnn_s48", "F-RCNN", "Faster R-CNN"),
+                                   ("yolo_s48", "YOLO", "Faster R-CNN"), ("frcnn_s48", "F-RCNN", "YOLOv8n")):
+        by = metrics[detector]
+        keys = [patch, patch + "@rot30", patch + "@rot45", patch + "@dark", patch + "@bright"]
+        rows.append(f"{short} & {detector} & " + " & ".join(asr(by[k]) for k in keys) + end)
+    rows += [r"\bottomrule", r"\end{tabular}",
+             r"\caption{Viewing conditions. Attack success rate (\%) at 20\% size with the patch rotated in the image plane, "
+             r"or with its pixel values scaled by 0.6 (dark) or 1.4 (bright).}", r"\label{tab:viewing}", r"\end{table}"]
+    (OUT / "table_viewing.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    # Table 5: JPEG sweep with ordinary-occlusion control (mAP).
+    rows = [r"\begin{table*}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+            r"\begin{tabular}{lrrrrrr}", r"\toprule",
+            r"& \multicolumn{3}{c}{YOLOv8n (YOLO patch)} & \multicolumn{3}{c}{Faster R-CNN (F-RCNN patch)}" + end,
+            r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+            r"Preprocessing & Clean & Gray sq. & Attacked & Clean & Gray sq. & Attacked" + end, r"\midrule"]
+    sweep = [("None", "clean", "gray_patch", ""), ("JPEG 95", "clean_jpeg95", None, "+jpeg95"),
+             ("JPEG 75", "clean_jpeg75", None, "+jpeg75"), ("JPEG 50", "clean_jpeg", "gray_patch+jpeg", "+jpeg"),
+             ("Blur r=1.5", "clean_blur", "gray_patch+blur", "+blur")]
+    for label, clean_key, gray_key, suffix in sweep:
+        cells = []
+        for detector, patch in (("YOLOv8n", "yolo_s48"), ("Faster R-CNN", "frcnn_s48")):
+            by = metrics[detector]
+            cells += [ap(by[clean_key]), ap(by[gray_key]) if gray_key else "--", ap(by[patch + suffix])]
+        rows.append(label + " & " + " & ".join(cells) + end)
+    rows += [r"\bottomrule", r"\end{tabular}",
+             r"\caption{JPEG quality sweep and blur on the INRIA test sample (person mAP, \%). The gray square is the ordinary-occlusion "
+             r"control under the same preprocessing. Quality 50 was fixed before testing; the sweep is a sensitivity "
+             r"check on the test sample, not a selection.}", r"\label{tab:jpeg}", r"\end{table*}"]
+    (OUT / "table_jpeg.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
     # Figure: size sweep and person-size breakdown.
     figure, axes = plt.subplots(1, 3, figsize=(7.0, 2.1), constrained_layout=True)

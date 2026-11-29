@@ -11,7 +11,7 @@ PATCHES = ("yolo_s48", "yolo_s1", "yolo_s2", "yolo_person", "frcnn_s48")
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    for name in ("table.md", "metrics.json", "run.json", "examples.png", "eval.log"):
+    for name in ("table.md", "metrics.json", "run.json", "examples.png", "eval.log", "sanity.txt"):
         if (RUNS / "final" / name).is_file():
             (OUT / "final").mkdir(exist_ok=True)
             shutil.copyfile(RUNS / "final" / name, OUT / "final" / name)

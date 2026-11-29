@@ -1,0 +1,4 @@
+PASS  identity control (empty mask): 20/20 images reproduced exactly
+PASS  evaluator fixture (GT boxes as predictions): AP50-95 1.000, AP50 1.000, F1 1.000, FP 0, FN 0
+PASS  label mapping: YOLOv8 class 0 = 'person', torchvision label 1 = 'person', both written as COCO category 1
+PASS  split disjointness (by SHA-256): test 160, train 810, val 204 images; shared: 0
