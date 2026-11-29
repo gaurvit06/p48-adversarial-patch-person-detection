@@ -1,0 +1,27 @@
+.venv/
+.venv-cuda/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/data/
+weights/
+runs/
+/tmp/
+/output/
+/submission/
+/report/generated/
+*.egg-info/
+*.pt
+*.pth
+*.tar
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.mp4
+!docs/*.png
+# Small result artefacts that the report's numbers trace to (patches are 200 KB each).
+!results/
+!results/**
+# Report build products that must be viewable without rebuilding.
+!report/p48_report.pdf

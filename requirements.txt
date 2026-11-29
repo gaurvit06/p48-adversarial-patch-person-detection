@@ -1,0 +1,9 @@
+# Install CUDA-enabled PyTorch separately using the official selector.
+ultralytics==8.3.203
+torch==2.8.0
+torchvision==0.23.0
+numpy==2.2.6
+Pillow==11.3.0
+pycocotools==2.0.10
+matplotlib
+pyyaml

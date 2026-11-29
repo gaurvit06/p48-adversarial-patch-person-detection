@@ -1,0 +1,20 @@
+{
+  "seed": 48,
+  "target_detector": "yolo",
+  "epochs": 80,
+  "batch": 8,
+  "patch_size": 128,
+  "patch_side_fraction_of_box_diagonal": 0.2,
+  "lr": 0.03,
+  "tv_weight": 2.5,
+  "loss": "person",
+  "train_scenes": 510,
+  "val_scenes": 104,
+  "best_val_max_confidence": 0.6018462410339942,
+  "baseline_val_max_confidence": {
+    "gray_patch": 0.833774575820336,
+    "random_noise_patch": 0.8476554843095633
+  },
+  "device": "cuda:0",
+  "augmentation": "rotation +-20 deg, scale 0.9-1.1, brightness +-0.1, contrast 0.8-1.2, noise 0.03, jitter +-0.1 side"
+}

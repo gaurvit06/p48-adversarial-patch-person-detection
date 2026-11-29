@@ -1,0 +1,88 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{balance}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{generated/patch_numbers.tex}
+
+\title{P48: Adversarial Patch Attack and Defence on Person Detectors\\
+\large Transfer Between YOLOv8 and Faster R-CNN, with JPEG and Blur Defences}
+\author{Gaurvit Joshi (1024170145) \\ UCS532 Open Challenge, problem P48 \\ Code: \url{https://github.com/REPLACE-WITH-YOUR-REPO}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A printed patch can hide a person from a detector. We reproduce the digital part of the patch attack of Thys et al.\ against YOLOv8n, add a logit-margin attack on Faster R-CNN, and measure how each patch transfers to the other detector, to a larger YOLOv8s, and under JPEG and blur preprocessing. Patches are trained on INRIA training scenes and tested on 160 held-out INRIA test scenes with \PatchPeople{} labelled people, against gray and noise squares of identical size and position. The YOLOv8n patch makes YOLOv8n miss \vNanoYoloAtkAsr\% of the people it found on the clean image (controls: \vNanoGrayAtkAsr\% and \vNanoNoiseAtkAsr\%). It transfers to Faster R-CNN at only \vFasterYoloAtkAsr\%. The Faster R-CNN-trained patch reaches \vFasterFrcnnAtkAsr\% on its own detector and \vNanoFrcnnAtkAsr\% on YOLOv8n. JPEG and blur, two cheap non-adaptive defences, do not restore mAP (JPEG raises YOLOv8n's attack success to \vNanoYoloJpegAsr\%). The attack depends strongly on patch size and fails under simulated tilt. All results are digital edits of stored images.
+\end{abstract}
+
+\section{Problem}
+Surveillance and driver-assistance systems rely on person detectors. Thys et al.~\cite{thys} showed that a small optimised pattern held in front of the body can suppress detection by a YOLOv2 detector. P48 asks three questions: (i) can we optimise a patch against one detector, (ii) does it transfer to a second detector, and (iii) does a simple defence help? We answer them for two modern detectors from different families, the one-stage YOLOv8n~\cite{ultralytics} and the two-stage Faster R-CNN R50-FPN~\cite{ren}, and report mAP clean, attacked and defended. Our additions to a plain reproduction are a two-way transfer table with three training seeds, a patch-size and tilt ablation motivated by physical use, and an analysis of which people the patch fails on.
+
+\section{Related Work}
+Brown et al.\ introduced universal, printable adversarial patches for image classifiers~\cite{brown}. Thys et al.\ moved the idea to person detection: the patch is pasted on each person and optimised to lower the detector's objectness score, with total-variation smoothness and a non-printability score taken from Sharif et al.~\cite{sharif}, under random rotation, scaling, noise and brightness changes. They report that their patches did not transfer well to Faster R-CNN~\cite{thys}. Wu et al.\ studied transfer systematically across detectors, backbones, datasets and the physical world and found that patches trained on YOLO detectors transferred effectively to Faster R-CNN while the reverse was weak; ensemble training helped some cases~\cite{wu}. Kurakin et al.\ showed that camera capture alters adversarial effectiveness~\cite{kurakin}.
+
+For defences, Dziugaite et al.\ found that JPEG compression often reverses the damage of small gradient-sign perturbations on classifiers~\cite{dziugaite}, and Guo et al.\ studied input transformations including JPEG, total-variance minimisation and quilting~\cite{guo}. Athalye et al.\ warned that defences that obscure gradients are broken by adaptive attacks~\cite{athalye}, so we treat JPEG and blur as non-adaptive baselines and do not claim robustness. We use INRIA Person~\cite{dalal}, the dataset of the original patch study.
+
+\section{Method}
+\paragraph{What we reused and what we wrote.} Reused: pretrained YOLOv8n (hash-pinned) and YOLOv8s weights from Ultralytics and torchvision's COCO-pretrained Faster R-CNN R50-FPN, the INRIA Person data, the COCO evaluator, and the formulation of~\cite{thys}. We did not use the code of the Thys repository. Written by us: the differentiable patch renderer, both attack losses, the training and evaluation scripts, the defences and all analyses.
+
+\paragraph{Patch placement.} A $128\times128$ RGB patch is pasted at the centre of every labelled person. Its side is 20\% of the person-box diagonal, about 40~cm for a 1.8~m person with a 0.7~m wide box (our assumption), the size used in~\cite{thys}. During training we rotate it by up to $\pm20^\circ$, rescale by 0.9--1.1, shift it by 10\% of its side, change brightness ($\pm0.1$) and contrast (0.8--1.2) and add uniform noise (0.03). Nothing is printed, so the non-printability term is omitted.
+
+\paragraph{Attacks.} All attacks optimise patch pixels with Adam (learning rate 0.03, halved on plateau) plus $2.5\times$ total variation, keep the epoch with the lowest validation loss, and clip pixels to $[0,1]$. \emph{YOLOv8n:} the loss is the largest person confidence in the image, as in~\cite{thys} (80 epochs, batch 8, 510 training scenes with 1,027 labelled people). We also train two further seeds and one variant that averages the largest confidence inside each person's box. \emph{Faster R-CNN:} a softmax probability near one has almost no gradient, so we minimise the box classifier's person logit minus its largest competing logit (background included) over proposals centred inside each person, floored at $-4$ (25 epochs, batch 4). Torchvision detaches proposals, so the region proposal network is not attacked directly.
+
+\paragraph{Defences.} Before detection the whole image is JPEG re-encoded at quality 50 or blurred with a Gaussian of radius 1.5~px. The patch is not optimised through them (non-adaptive).
+
+\paragraph{Evaluation.} Test data are 90 positive and 70 negative scenes sampled with seed 48 from the official INRIA test split, disjoint from training and validation by file hash. The patch is placed on each labelled person (size and position come from the ground-truth boxes, which favours the attacker). We report (a) person mAP, i.e.\ COCO AP50--95 for the single class; and (b) \emph{attack success rate} (ASR), the share of people matched on the clean image (confidence 0.50, IoU 0.50) that the condition no longer matches, with a 95\% interval from resampling scenes 2000 times. Controls are a gray square and a random-noise square of identical size and position. All randomness uses seed 48 (extra patch seeds 1 and 2) and is printed in the logs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{generated/patch_examples.png}
+\caption{Test scenes: clean, YOLOv8n-trained patch, Faster R-CNN-trained patch (left to right). Green boxes: YOLOv8n, red boxes: Faster R-CNN, confidence $\ge0.50$. Patches also attract extra boxes.}
+\label{fig:examples}
+\end{figure*}
+
+\section{Experiments}
+\input{generated/table_map.tex}
+\paragraph{Attack and defence (Table~\ref{tab:map}).} Clean mAP is \vNanoCleanBaseAp{} for YOLOv8n and \vFasterCleanBaseAp{} for Faster R-CNN. A gray square of the patch's size and position changes it little (\vNanoGrayAtkAp{} and \vFasterGrayAtkAp{}). The white-box patches cut mAP to \vNanoYoloAtkAp{} (YOLOv8n) and \vFasterFrcnnAtkAp{} (Faster R-CNN). The two defences do not restore it. On YOLOv8n, JPEG gives \vNanoYoloJpegAp{} and blur \vNanoYoloBlurAp{} against \vNanoYoloAtkAp{} attacked. Blur helps a little on Faster R-CNN (\vFasterFrcnnAtkAp{} to \vFasterFrcnnBlurAp{}); JPEG does not. In terms of people lost, JPEG \emph{raises} the YOLOv8n attack success rate from \vNanoYoloAtkAsr\% to \vNanoYoloJpegAsr\%, partly because JPEG alone already loses \vNanoCleanJpegAsr\% of clean detections. The defences cost almost nothing on clean images (clean mAP \vNanoCleanJpegAp{} with JPEG, \vNanoCleanBlurAp{} with blur, for YOLOv8n). Our conclusion is a negative one: simple input preprocessing is not a defence against these patches, even though it is non-adaptive and the patches were never trained against it.
+
+\input{generated/table_transfer.tex}
+\paragraph{Transfer (Table~\ref{tab:transfer}).} White-box success is \vNanoYoloAtkAsr\% (YOLOv8n, interval \vNanoYoloAtkAsrLo--\vNanoYoloAtkAsrHi) and \vFasterFrcnnAtkAsr\% (Faster R-CNN, \vFasterFrcnnAtkAsrLo--\vFasterFrcnnAtkAsrHi). The YOLOv8n patch transfers within its family to YOLOv8s (\vSmallYoloAtkAsr\%) but only weakly to Faster R-CNN (\vFasterYoloAtkAsr\%, interval \vFasterYoloAtkAsrLo--\vFasterYoloAtkAsrHi; \vFasterYoloSeedsMin--\vFasterYoloSeedsMax\% over three seeds), though above the gray and noise controls (\vFasterGrayAtkAsr\% and \vFasterNoiseAtkAsr\%). In the other direction the Faster R-CNN patch transfers strongly: \vNanoFrcnnAtkAsr\% on YOLOv8n, as high as the YOLO patch on its own model, and \vSmallFrcnnAtkAsr\% on YOLOv8s. This is the opposite asymmetry to Wu et al., who found YOLO$\to$Faster R-CNN transfer effective~\cite{wu}. We did not test why. Candidates are that our logit-margin loss is a stronger objective than a confidence maximum, that YOLOv8n is simply more fragile to any patch, and that the patches differ in size, detectors and metric; we make no causal claim. Within YOLOv8n-trained patches the per-person loss (\vNanoYoloPersonAtkAsr\%) is not better than the image loss, and seed-to-seed spread on YOLOv8n is \vNanoYoloSeedsMin--\vNanoYoloSeedsMax\%.
+
+\input{generated/table_ablation.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{generated/fig_ablation.pdf}
+\caption{Left, middle: attack success rate against patch size for patches trained at 20\%. Right: success rate by person height tercile at 20\% (YOLO$\to$n: YOLOv8n patch on YOLOv8n, etc.).}
+\label{fig:ablation}
+\end{figure*}
+\paragraph{Ablation: patch size, tilt, defences (Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}).} \emph{Patch size.} Patches trained at 20\% of the box diagonal do little at 10\% (\vNanoYoloSizeTenAsr\% against \vNanoGraySizeTenAsr\% for gray), then grow steeply: \vNanoYoloSizeFifteenAsr\% at 15\%, \vNanoYoloAtkAsr\% at 20\% and \vNanoYoloSizeThirtyAsr\% at 30\%, where a gray square of the same size removes \vNanoGraySizeThirtyAsr\%. Faster R-CNN shows the same shape for its own patch (\vFasterFrcnnSizeTenAsr, \vFasterFrcnnSizeFifteenAsr, \vFasterFrcnnAtkAsr, \vFasterFrcnnSizeThirtyAsr\%). \emph{Tilt.} Foreshortening the patch horizontally by $\cos30^\circ$ lowers YOLOv8n success to \vNanoYoloTiltThirtyAsr\% and by $\cos60^\circ$ to \vNanoYoloTiltSixtyAsr\%, close to the gray control (\vNanoGrayAtkAsr\%); the Faster R-CNN patch behaves alike on its own detector (\vFasterFrcnnTiltThirtyAsr\% and \vFasterFrcnnTiltSixtyAsr\%). \emph{Defences} are discussed above. The size sweep and tilt test are the ablations of this report: they show the attack depends on the patch occupying enough pixels and facing the camera.
+
+\section{Failure Analysis}
+\emph{Which people survive.} For the YOLOv8n patch on YOLOv8n, success is \vNanoYoloAtkSizeSmall\%, \vNanoYoloAtkSizeMedium\% and \vNanoYoloAtkSizeLarge\% for the smallest, middle and tallest third of people (Fig.~\ref{fig:ablation}, right); for the Faster R-CNN patch on Faster R-CNN it is \vFasterFrcnnAtkSizeSmall\%, \vFasterFrcnnAtkSizeMedium\% and \vFasterFrcnnAtkSizeLarge\%. The patch works best on small people and worst on large ones. \emph{AP overstates suppression.} The YOLO patch drops Faster R-CNN mAP from \vFasterCleanBaseAp{} to \vFasterYoloAtkAp{} although only \vFasterYoloAtkAsr\% of people are lost, because it adds false detections (\vFasterCleanBaseFp{} on clean images, \vFasterGrayAtkFp{} with a gray square, \vFasterYoloAtkFp{} with the patch at confidence 0.50). Some of these are boxes on the patch itself (Fig.~\ref{fig:examples}). \emph{Where the attack fails.} Small or tilted patches, large people, the weak YOLO$\to$Faster R-CNN direction, and defences that do not undo it. Run-to-run variation is large: three YOLOv8n patches give \vNanoYoloSeedsMin--\vNanoYoloSeedsMax\% on their own detector, so differences of a few points between single patches (for example loss variants) are not evidence.
+
+\section{Changes from the Proposal}
+The proposal restated P48 as one attack, one transfer measurement and one defence. \textbf{[TO COMPLETE BEFORE SUBMISSION: paste the direction pre-declared in the 18 Oct proposal and state which gates passed and whether the results matched it.]} What changed during the work: (i) we began with a benign-degradation study (occlusion and JPEG on COCO, Open Images, INRIA) that does not answer P48, so it is removed from this report and kept only as supplementary material in the repository; (ii) we added a white-box Faster R-CNN attack so that transfer is measured in both directions, instead of YOLO$\to$Faster R-CNN only; (iii) we added two extra patch seeds and a per-person loss variant; (iv) we dropped the non-printability term, physical printing, and attacks adaptive to the defences. The per-person variant was designed after we had seen the first patch's test result. Epoch selection never used the test scenes, and the variant is reported without being preferred.
+
+\section{Limitations and Physical-World Plausibility}
+\emph{Physical plausibility.} Everything here is a digital edit of stored images, so none of it shows that a printed patch works. Print constraints: a printer cannot reproduce all colours (the non-printability term we dropped addresses this), loses fine detail, and the paper or fabric adds gloss. Viewing angle: our tilt test models out-of-plane rotation only as horizontal foreshortening; at $30^\circ$ the YOLOv8n effect falls to \vNanoYoloTiltThirtyAsr\% and at $60^\circ$ to near the gray-control level, and our training augmentation covered only in-plane rotation up to $20^\circ$, so a physical patch would need perspective augmentation. Distance and resolution: for a 1.8~m person with a 0.7~m wide box (our assumption) the 20\% patch is about 40~cm and the 10\% patch about 20~cm; the 10\% patch had no effect, so a patch that appears half as large because the person is farther away may fail. Lighting, exposure, camera pipeline and motion are untested. Mildly encouraging for an attacker, the patch survives JPEG and blur; mildly encouraging for a defender, it fails when small or tilted. \emph{Other limits.} \PatchPeople{} people in 90 scenes give wide intervals; patch size and position come from ground-truth boxes, which an attacker would not have; one dataset; three patch seeds; the defences are non-adaptive~\cite{athalye}; and the Faster R-CNN attack does not reach the region proposal network. The study is a robustness evaluation on public models and images for a course; the defensive reading is that adaptive attacks, ensembles and adversarial training should be evaluated before trusting any preprocessing defence.
+
+\paragraph{Contribution statement.} This is an individual project by Gaurvit Joshi (1024170145). The owner chose problem P48, supplied the INRIA archive and the GPU, and is responsible for the submission; all code, experiments, text and slides were produced with the AI assistance declared below.
+
+\paragraph{AI declaration.} Claude Code (Anthropic) wrote the patch renderer, the training and evaluation scripts, \texttt{run\_all.sh}, the analysis, this report, the slides and the README, ran the experiments, and read the cited papers' public arXiv pages to extract statements used in Related Work. Codex (OpenAI) wrote the earlier benign-degradation benchmark code (model loading, prediction and COCO scoring in \texttt{benchmark.py}) that the evaluation reuses. All reported numbers come from running the repository code; the logs are in \texttt{results/}.
+
+\balance
+\begin{thebibliography}{99}\small
+\bibitem{thys} S. Thys, W. Van Ranst, and T. Goedem\'e. Fooling automated surveillance cameras: Adversarial patches to attack person detection. \emph{CVPR Workshops}, 2019. arXiv:1904.08653.
+\bibitem{brown} T. B. Brown, D. Man\'e, A. Roy, M. Abadi, and J. Gilmer. Adversarial patch. arXiv:1712.09665, 2017.
+\bibitem{wu} Z. Wu, S.-N. Lim, L. Davis, and T. Goldstein. Making an invisibility cloak: Real world adversarial attacks on object detectors. \emph{ECCV}, 2020. arXiv:1910.14667.
+\bibitem{sharif} M. Sharif, S. Bhagavatula, L. Bauer, and M. K. Reiter. Accessorize to a crime: Real and stealthy attacks on state-of-the-art face recognition. \emph{ACM CCS}, 2016.
+\bibitem{kurakin} A. Kurakin, I. Goodfellow, and S. Bengio. Adversarial examples in the physical world. \emph{ICLR Workshop}, 2017.
+\bibitem{dziugaite} G. K. Dziugaite, Z. Ghahramani, and D. M. Roy. A study of the effect of JPG compression on adversarial images. arXiv:1608.00853, 2016.
+\bibitem{guo} C. Guo, M. Rana, M. Cisse, and L. van der Maaten. Countering adversarial images using input transformations. arXiv:1711.00117, 2017 (submitted to ICLR 2018).
+\bibitem{athalye} A. Athalye, N. Carlini, and D. Wagner. Obfuscated gradients give a false sense of security: Circumventing defenses to adversarial examples. \emph{ICML}, 2018. arXiv:1802.00420.
+\bibitem{ren} S. Ren, K. He, R. Girshick, and J. Sun. Faster R-CNN: Towards real-time object detection with region proposal networks. \emph{NeurIPS}, 2015.
+\bibitem{ultralytics} Ultralytics. YOLOv8 documentation and pretrained weights. \url{https://docs.ultralytics.com/models/yolov8/}.
+\bibitem{dalal} N. Dalal and B. Triggs. Histograms of oriented gradients for human detection. \emph{CVPR}, 2005.
+\end{thebibliography}
+\end{document}
