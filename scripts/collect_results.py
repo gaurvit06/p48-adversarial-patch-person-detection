@@ -1,4 +1,7 @@
-"""Copy the small, committable result files (tables, metrics, logs, patches, figures) into results/."""
+"""Collect tables, metrics, logs and figures, plus local-only patch tensors for the submission ZIP.
+
+The .pt tensors remain ignored by Git and are distributed through the patch release.
+"""
 
 import shutil
 from pathlib import Path

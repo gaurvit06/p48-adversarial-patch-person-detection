@@ -1,0 +1,11 @@
+{
+  "url": "https://github.com/gaurvit06/p48-adversarial-patch-person-detection/releases/download/patches-v1/p48-trained-patches-v1.zip",
+  "sha256": "01a587153b6d7044dc46e8424b2d478fec2f3fa7ade03d990b2be6982c1e8563",
+  "files": {
+    "results/patches/yolo_s48/patch.pt": "3c1c0dc37b749d61da9be2776ed9dabcaef830b46d83217ce031e450ff7e50d0",
+    "results/patches/frcnn_s48/patch.pt": "212d6c69e96ee68c28b78f71fd492d77ad64b45077a2d4389f25353bef6cb05d",
+    "results/patches/yolo_s1/patch.pt": "f8d030d035d6ebfa5b8756c53950812e35cd424b63869b10d3b0ae31310fa8e9",
+    "results/patches/yolo_s2/patch.pt": "09f4126ba76f84be4ffde14657b78d2f436c903b8c55280b8b9a7ce7bff29c04",
+    "results/patches/yolo_person/patch.pt": "c747472c551f3a778c5d5dd711b9903f66226e668d69e5fa1e1ea06858f93158"
+  }
+}

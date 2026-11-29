@@ -69,6 +69,9 @@ three detectors -> COCO AP + attack success rate.
 ### `run_all.sh` (repository root)
 Prepares data (needs the INRIA zip), trains five patches (YOLO seeds 48, 1, 2; YOLO per-person loss; Faster R-CNN),
 evaluates, collects `results/`, builds the report assets.
+With `--eval-only`, it uses `scripts/download_patches.py` to fetch the original report tensors from
+the GitHub Release and check their SHA-256 hashes. Trained tensors are not tracked in Git;
+the submission ZIP includes them. Download them before an offline demo.
 
 ## 4. Definitions you must be able to state
 
@@ -109,6 +112,6 @@ evaluates, collects `results/`, builds the report assets.
 
 ```bash
 INRIA_ZIP=/path/to/INRIA-Person.zip bash run_all.sh          # about 70 minutes on an RTX 4050
-bash run_all.sh --eval-only                                  # about 15 minutes, uses committed patches
+bash run_all.sh --eval-only                                  # about 15 minutes, fetches verified report patches
 ```
 If your laptop has no GPU use `bash run_all.sh --eval-only` (CPU works but is slow) and show `results/final/table.md`.

@@ -2,7 +2,7 @@
 # One command to reproduce the P48 main results: train five patches, evaluate attack, transfer and defences.
 #   bash run_all.sh                       full run (about 55 min training + 15 min evaluation on an RTX 4050)
 #   INRIA_ZIP=/path/INRIAPerson.zip bash run_all.sh   also builds the data from the archive
-#   bash run_all.sh --eval-only           skip training, re-evaluate the committed patches in results/patches
+#   bash run_all.sh --eval-only           fetch verified report patches, then skip training and re-evaluate
 # Seeds are fixed (48; extra patch seeds 1 and 2) and printed at the start of every log.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -34,6 +34,7 @@ if [ $EVAL_ONLY = 0 ]; then
   train yolo_person --target yolo  --loss person --seed 48
   SRC=runs/patch
 else
+  $PY scripts/download_patches.py
   SRC=results/patches
 fi
 

@@ -20,8 +20,14 @@ runs/
 *.png
 *.mp4
 !docs/*.png
-# Small result artefacts that the report's numbers trace to (patches are 200 KB each).
+# Result tables, logs, metadata and figures that the report's numbers trace to.
 !results/
 !results/**
+# Trained tensors are release downloads, even when collected locally into results/.
+/results/**/*.pt
+/results/**/*.pth
+/results/**/*.ckpt
+/results/**/*.safetensors
+/results/**/*.onnx
 # Report build products that must be viewable without rebuilding.
 !report/p48_report.pdf

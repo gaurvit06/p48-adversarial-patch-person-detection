@@ -3,7 +3,7 @@
     python scripts/package_submission.py --roll1 123 --roll2 456 --repo https://github.com/you/p48
 
 ZIP contents: report PDF, GITHUB_LINK.txt, PPTX, results/. The repository export (submission/repo) holds only code,
-configs, scripts, docs, result tables/logs/patches and the report; no data, weights, virtualenvs or large files.
+configs, scripts, docs, result tables/logs/figures and the report; no data, checkpoints, virtualenvs or large files.
 """
 
 import argparse
@@ -11,9 +11,12 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from download_patches import ensure_patches
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission"
 SKIP_DIRS = {"__pycache__", ".venv", ".venv-cuda", ".git"}
+CHECKPOINT_SUFFIXES = {".pt", ".pth", ".ckpt", ".safetensors", ".onnx"}
 REPO_FILES = ["README.md", "run_all.sh", "requirements.txt", "pyproject.toml", ".gitignore", ".gitattributes"]
 REPO_DIRS = ["src", "scripts", "docs", "results"]
 
@@ -22,6 +25,8 @@ def copy_tree(source: Path, target: Path) -> None:
     for item in source.rglob("*"):
         relative = item.relative_to(source)
         if any(part in SKIP_DIRS or part.endswith(".egg-info") for part in relative.parts) or item.is_dir():
+            continue
+        if item.suffix.lower() in CHECKPOINT_SUFFIXES:
             continue
         destination = target / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -35,6 +40,9 @@ def main() -> None:
     parser.add_argument("--repo", default="https://github.com/gaurvit06/p48-adversarial-patch-person-detection")
     parser.add_argument("--pptx", default=str(ROOT / "output/slides/P48_slides.pptx"))
     args = parser.parse_args()
+
+    # Keep original report patches in the portal ZIP, while excluding them from the code export.
+    ensure_patches(ROOT)
 
     repo = OUT / "repo"
     if OUT.exists():  # keep repo/.git so the pushed history survives repackaging

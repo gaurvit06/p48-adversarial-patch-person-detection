@@ -19,7 +19,7 @@ defended for two detectors, a patch transferability table, and a physical-world 
 | `scripts/evaluate_patch.py` | Attack, transfer, defence, size / tilt ablation, per-size analysis |
 | `scripts/prepare_patch_data.py` | Builds the INRIA test sample and train/validation split from the archive |
 | `scripts/build_patch_report_assets.py` | Turns `results/final/metrics.json` into the report's tables, macros and figure |
-| `results/` | Committed result tables, metrics, logs, final patches (the report's numbers come from here) |
+| `results/` | Committed result tables, metrics, logs and patch figures (the report's numbers come from here); trained tensors are release downloads |
 | `report/p48_report.tex`, `report/p48_report.pdf` | The 4–6 page CVPR-format report |
 | `docs/VIVA_GUIDE.md` | File-by-file walkthrough and likely viva questions || `docs/LITERATURE_COMPARISON.md` | Published patch results read from the cited papers, kept apart from our numbers |
 | `docs/` other files, other `scripts/` | A supplementary benign-degradation study done earlier (occlusion and JPEG on COCO, Open Images, INRIA); not part of the P48 results |
@@ -34,6 +34,34 @@ defended for two detectors, a patch transferability table, and a physical-world 
   (170 labelled people) and 70 negative scenes. Images identical (by hash) to a test image are excluded from training.
 - Weights: `yolov8n.pt` (hash-pinned download), `yolov8s.pt` (Ultralytics release v8.3.0), torchvision `fasterrcnn_resnet50_fpn`
   COCO weights. None are committed.
+
+## Trained patch downloads
+
+The five original trained patch tensors used for the report are distributed as a
+[GitHub Release download](https://github.com/gaurvit06/p48-adversarial-patch-person-detection/releases/download/patches-v1/p48-trained-patches-v1.zip)
+(about 0.87 MB). No checkpoints or datasets are tracked in this repository.
+The archive and individual file SHA-256 hashes are recorded in
+[`results/patches/manifest.json`](results/patches/manifest.json); the individual hashes also match
+the original evaluation's `results/final/run.json`. No patch pixels or measured results were changed.
+
+`bash run_all.sh --eval-only` downloads and verifies these files automatically. To prepare them separately:
+
+```bash
+python scripts/download_patches.py
+```
+
+For offline use, download them beforehand, or copy the release ZIP to the laptop and run:
+
+```bash
+python scripts/download_patches.py --archive /path/to/p48-trained-patches-v1.zip --offline
+```
+
+Downloaded or retrained `.pt` files under `results/` stay ignored by Git. The portal submission ZIP
+includes the five small original tensors, as permitted by its checkpoint size limit. Detector weights,
+data and Python dependencies must also be present before an offline demo.
+
+Maintenance note: Codex (OpenAI) added this release downloader and checkpoint exclusions in the
+submission packager after the original experiments. The original report patches and results are unchanged.
 
 ## Reproduce (one command)
 
@@ -50,7 +78,7 @@ Then (Git Bash / Linux / macOS shell; use `.venv-cuda/bin/python` paths on Linux
 
 ```bash
 INRIA_ZIP=/path/to/INRIA-Person.zip bash run_all.sh     # full: about 70 min on an RTX 4050
-bash run_all.sh --eval-only                             # re-evaluate the committed patches, about 15 min
+bash run_all.sh --eval-only                             # fetch verified report patches and evaluate, about 15 min
 ```
 
 `run_all.sh` prints and logs the seeds (48; extra patch seeds 1 and 2). The main table is written to
