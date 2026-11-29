@@ -22,6 +22,7 @@ defended for two detectors, a patch transferability table, and a physical-world 
 | `results/` | Committed result tables, metrics, logs, final patches (the report's numbers come from here) |
 | `report/p48_report.tex`, `report/p48_report.pdf` | The 4–6 page CVPR-format report |
 | `docs/VIVA_GUIDE.md` | File-by-file walkthrough and likely viva questions |
+| `docs/PROPOSAL.md` | One-page project proposal, written 29 Nov 2026 at submission time (proposals were not collected earlier) |
 | `docs/LITERATURE_COMPARISON.md` | Published patch results read from the cited papers, kept apart from our numbers |
 | `docs/` other files, other `scripts/` | A supplementary benign-degradation study done earlier (occlusion and JPEG on COCO, Open Images, INRIA); not part of the P48 results |
 
