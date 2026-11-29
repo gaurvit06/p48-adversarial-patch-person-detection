@@ -8,7 +8,10 @@ import argparse
 import hashlib
 import io
 import json
+import shutil
+import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -19,6 +22,27 @@ MANIFEST = ROOT / "results/patches/manifest.json"
 
 def digest(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
+
+
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "P48-reproduction"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as source:
+            return source.read()
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        # Some Windows networks reset Python's TLS connection to the release CDN.
+        # System curl uses the platform's TLS stack; hashes are checked below either way.
+        curl = shutil.which("curl")
+        if curl is None:
+            raise ConnectionError("Patch download failed. Download the release ZIP in a browser and use --archive PATH.") from error
+        print("Retrying the public release download with system curl.")
+        result = subprocess.run(
+            [curl, "--fail", "--location", "--max-time", "30", "--retry", "1", "--silent", "--show-error", url],
+            capture_output=True, timeout=75,
+        )
+        if result.returncode:
+            raise ConnectionError("Patch download failed. Download the release ZIP in a browser and use --archive PATH.") from error
+        return result.stdout
 
 
 def ensure_patches(root: Path = ROOT, archive: Path | None = None, offline: bool = False) -> None:
@@ -42,9 +66,7 @@ def ensure_patches(root: Path = ROOT, archive: Path | None = None, offline: bool
         raise FileNotFoundError("Report patches are missing. Supply --archive PATH or download them before going offline.")
     else:
         print(f"Downloading original report patches: {manifest['url']}")
-        request = urllib.request.Request(manifest["url"], headers={"User-Agent": "P48-reproduction"})
-        with urllib.request.urlopen(request, timeout=60) as source:
-            payload = source.read()
+        payload = download(manifest["url"])
     if digest(payload) != manifest["sha256"]:
         raise ValueError("Patch archive fails SHA-256 verification; nothing was installed.")
     with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
