@@ -113,7 +113,4 @@ Main findings: the attack works white-box on both detectors; the Faster R-CNN-tr
 
 ## AI declaration
 
-AI coding assistants were used and are declared exactly here:
-
-- **Claude Code (Anthropic)** wrote: `src/p48_patch/patch.py`, `scripts/evaluate_patch.py`,
-  `scripts/prepare_patch_data.py`, `scripts/build_patch_report_assets.py`, `run_all.sh`, 
+Claude Code (Anthropic) wrote the patch renderer, the training and evaluation scripts, run_all.sh, the analysis, this report, the slides and the README, ran the experiments, and read the cited papers' public arXiv pages to extract statements used in Related Work. Codex (OpenAI) wrote the earlier benign-degradation benchmark code (model loading, prediction and COCO scoring in benchmark.py) that the evaluation reuses. All reported numbers come from running the repository code; the logs are in results/.

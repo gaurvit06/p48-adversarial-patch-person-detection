@@ -103,9 +103,7 @@ evaluates, collects `results/`, builds the report assets.
    optimise through them.
 8. **What is mAP clean/attacked/defended?** Table 1 of the report: columns Clean, Attacked, Attacked+JPEG, Attacked+blur.
 9. **Why 20% of the diagonal?** It matches ~40 cm on a standing adult, the patch size in Thys et al.
-10. **What did AI write?** Say exactly what the AI declaration says: the code and the first draft of text were AI-generated
-    (Claude Code, and Codex for the earlier benign experiments); you chose the topic, supplied the data and
-    are responsible for the submission. Be able to explain every function above.
+10. **What did AI write?** Claude Code (Anthropic) wrote the patch renderer, the training and evaluation scripts, run_all.sh, the analysis, this report, the slides and the README, ran the experiments, and read the cited papers' public arXiv pages to extract statements used in Related Work. Codex (OpenAI) wrote the earlier benign-degradation benchmark code (model loading, prediction and COCO scoring in benchmark.py) that the evaluation reuses. All reported numbers come from running the repository code; the logs are in results/.
 
 ## 6. Reproduce from scratch (do this before the viva, offline)
 
